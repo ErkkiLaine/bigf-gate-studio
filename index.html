@@ -3,2948 +3,1462 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIGF v2.4 Gate Compiler &amp; Studio</title>
+  <title>BIGF v3.0 — Compiler Studio &amp; Gate Playground</title>
   <style>
-    /* ==========================================================================
-       BIGF v2.4 Gate Compiler & Studio — 100% Air-Gapped / Zero-CDN Styles
-       ========================================================================== */
     :root {
-      --bg-canvas: #080c14;
-      --bg-surface: #0f1623;
-      --bg-surface-alt: #151f32;
-      --bg-input: #070b12;
-      --bg-code: #05080e;
-      --border-subtle: #1e293b;
-      --border-strong: #334155;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent-emerald: #10b981;
-      --accent-emerald-bg: rgba(16, 185, 129, 0.14);
-      --accent-emerald-border: rgba(16, 185, 129, 0.42);
-      --accent-amber: #f59e0b;
-      --accent-amber-bg: rgba(245, 158, 11, 0.15);
-      --accent-amber-border: rgba(245, 158, 11, 0.45);
-      --accent-rose: #f43f5e;
-      --accent-rose-bg: rgba(244, 63, 94, 0.16);
-      --accent-rose-border: rgba(244, 63, 94, 0.45);
-      --accent-sky: #38bdf8;
-      --accent-sky-bg: rgba(56, 189, 248, 0.14);
-      --accent-sky-border: rgba(56, 189, 248, 0.42);
-      --accent-purple: #a855f7;
-      --accent-purple-bg: rgba(168, 85, 247, 0.16);
-      --accent-purple-border: rgba(168, 85, 247, 0.45);
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-faint: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --green-text: #065f46;
+      --green-solid: #059669;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+      --amber-solid: #d97706;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --red-text: #991b1b;
+      --red-solid: #dc2626;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
       font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
-    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
-
-    /* Header */
-    .app-header {
-      background-color: rgba(8, 12, 20, 0.95);
-      border-bottom: 1px solid var(--border-subtle);
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 30;
-      backdrop-filter: blur(8px);
+      z-index: 25;
     }
-
-    .container {
-      max-width: 1460px;
+    .topbar-inner {
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    .header-inner {
-      padding: 0.95rem 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .header-top {
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 12px;
     }
-
-    .title-group h1 {
-      margin: 0.2rem 0 0 0;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    .subtitle {
-      margin: 0.2rem 0 0 0;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: var(--text);
+      color: #fff;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      letter-spacing: 0.03em;
     }
-
-    .badge-row {
+    .brand-title { font-size: 17px; font-weight: 700; margin: 0; color: var(--text); }
+    .brand-sub { font-size: 12px; color: var(--text-faint); margin: 0; }
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+    .prod-status-bar { background: var(--surface-subtle); border-bottom: 1px solid var(--border); }
+    .prod-status-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 9px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
     }
-
-    .badge {
+    .prod-metrics { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .live-indicator {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.22rem 0.6rem;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      font-weight: 600;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--text-primary);
+      gap: 7px;
+      font-weight: 700;
+      color: var(--green-text);
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
     }
-
-    .badge-emerald {
-      background: var(--accent-emerald-bg);
-      border-color: var(--accent-emerald-border);
-      color: #6ee7b7;
-    }
-
-    .dot-pulse {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      display: inline-block;
-    }
-
-    /* Presets Bar */
-    .presets-bar {
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-solid); }
+    .metric-chip { color: var(--text-muted); }
+    .metric-chip strong { color: var(--text); font-family: var(--font-mono); }
+    .container { max-width: 1320px; margin: 0 auto; padding: 20px 20px 52px; }
+    .hidden { display: none !important; }
+    .quickstart-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.45rem;
-      padding-top: 0.7rem;
-      border-top: 1px solid var(--border-subtle);
+      justify-content: space-between;
+      gap: 12px;
     }
-
-    .presets-label {
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
+    .quickstart-label {
+      font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-right: 0.2rem;
+      color: var(--text-faint);
     }
-
-    .btn {
-      cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      padding: 0.45rem 0.8rem;
+    .preset-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preset-pill {
       border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-
-    .btn:hover { background: var(--bg-surface-alt); border-color: #475569; }
-    .btn:active { transform: translateY(1px); }
-
-    .btn-amber { border-color: var(--accent-amber-border); color: #fcd34d; }
-    .btn-amber:hover { background: var(--accent-amber-bg); }
-
-    .btn-rose { border-color: var(--accent-rose-border); color: #fda4af; }
-    .btn-rose:hover { background: var(--accent-rose-bg); }
-
-    .btn-emerald { border-color: var(--accent-emerald-border); color: #6ee7b7; }
-    .btn-emerald:hover { background: var(--accent-emerald-bg); }
-
-    .btn-sky { border-color: var(--accent-sky-border); color: #7dd3fc; }
-    .btn-sky:hover { background: var(--accent-sky-bg); }
-
-    .btn-primary {
-      background: var(--accent-emerald);
-      border-color: #059669;
-      color: #03150e;
+    .preset-pill:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .preset-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .studio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 1080px) { .studio-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .card-header { border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+    .card-step {
+      font-size: 11px;
       font-weight: 700;
-      padding: 0.52rem 0.95rem;
-      border-radius: var(--radius-md);
-    }
-    .btn-primary:hover { background: #34d399; border-color: #10b981; }
-    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    /* Main 2-Column Layout */
-    .workspace {
-      padding: 1.4rem 0 3rem 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.4rem;
-      align-items: start;
-    }
-
-    @media (min-width: 1080px) {
-      .workspace {
-        grid-template-columns: minmax(450px, 5.2fr) minmax(540px, 6.8fr);
-      }
-    }
-
-    .right-column {
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
-      min-width: 0;
-    }
-
-    /* Panels */
-    .panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.3rem;
-      min-width: 0;
-    }
-
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-bottom: 0.85rem;
-      margin-bottom: 1.1rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .step-tag {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--accent-emerald);
-      margin-bottom: 0.15rem;
+      color: var(--primary);
+      margin-bottom: 2px;
     }
-
-    .panel-header h2 {
-      margin: 0;
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    /* Quick Sizing Guide Collapsible */
-    .sizing-guide {
-      background: rgba(7, 11, 18, 0.85);
-      border: 1px solid var(--accent-sky-border);
-      border-radius: var(--radius-md);
-      margin-bottom: 1.1rem;
-      overflow: hidden;
-    }
-
-    .sizing-guide summary {
-      cursor: pointer;
-      padding: 0.7rem 0.9rem;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.08);
-      user-select: none;
+    .card-title { font-size: 17px; font-weight: 700; margin: 0; color: var(--text); }
+    .card-desc { font-size: 13px; color: var(--text-muted); margin: 4px 0 0; }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    label.field-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
     }
-
-    .sizing-guide summary:hover {
-      background: rgba(56, 189, 248, 0.14);
-    }
-
-    .sizing-body {
-      padding: 0.9rem;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-
-    .sizing-section h4 {
-      margin: 0 0 0.4rem 0;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .sizing-section p, .sizing-section ul {
-      margin: 0.25rem 0;
-    }
-
-    .sizing-section ul {
-      padding-left: 1.15rem;
-    }
-
-    .sizing-section li {
-      margin-bottom: 0.22rem;
-    }
-
-    .tier-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.5rem;
-    }
-
-    .mini-table {
+    .hint-text { font-size: 12px; color: var(--text-faint); margin-top: 5px; }
+    select, input[type="number"], input[type="text"], textarea {
       width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      margin-top: 0.45rem;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 11px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
-    .mini-table th, .mini-table td {
-      text-align: left;
-      padding: 0.4rem 0.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      vertical-align: top;
+    select:focus, input[type="number"]:focus, input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
-
-    .mini-table th {
+    input[disabled] { background: var(--surface-subtle); color: var(--text-faint); cursor: not-allowed; }
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .seg-group.four-col { grid-template-columns: repeat(2, 1fr); }
+    .seg-btn {
+      border: none;
+      background: transparent;
       color: var(--text-muted);
-      font-size: 0.66rem;
-      text-transform: uppercase;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
     }
-
-    /* Form Controls */
-    .axis-card {
-      background: rgba(7, 11, 18, 0.68);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.95rem;
-      margin-bottom: 0.95rem;
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+    .mhc-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 9px;
+      margin-top: 7px;
     }
-
-    .axis-title {
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-promote {
+      width: 100%;
+      border: 1px solid var(--green-border);
+      background: var(--green-solid);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+      margin-top: 12px;
+    }
+    .btn-promote:hover { opacity: 0.92; }
+    .btn-secondary {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover { background: var(--surface-subtle); border-color: var(--text-faint); }
+    .verdict-banner {
+      border-radius: 12px;
+      padding: 15px;
+      border: 1px solid var(--green-border);
+      background: var(--green-bg);
+      color: var(--green-text);
+      margin-bottom: 14px;
+    }
+    .verdict-banner.green { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .verdict-banner.amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .verdict-banner.red { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+    .verdict-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .verdict-title { font-family: var(--font-mono); font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .reason-pill {
+      display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      word-break: break-all;
+    }
+    .explain-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      margin-bottom: 14px;
+    }
+    .explain-heading {
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      margin: 0 0 0.8rem 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      color: var(--text-faint);
+      margin: 0 0 6px;
     }
-
-    .axis-b { color: var(--accent-emerald); }
-    .axis-s { color: var(--accent-sky); }
-    .axis-t { color: var(--accent-amber); }
-    .axis-bg { color: var(--accent-purple); }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.8rem;
-    }
-
-    @media (min-width: 560px) {
-      .form-grid-2 { grid-template-columns: 1fr 1fr; }
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      margin-bottom: 0.8rem;
-    }
-    .field:last-child { margin-bottom: 0; }
-
-    .field label {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    select {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 0.5rem 0.7rem;
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 0.81rem;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    input[type="text"]:focus,
-    input[type="number"]:focus,
-    select:focus {
-      border-color: var(--accent-emerald);
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
-    }
-
-    input.input-invalid {
-      border-color: var(--accent-rose) !important;
-      background: rgba(244, 63, 94, 0.08) !important;
-    }
-
-    .field-error {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: #fda4af;
-      display: none;
-    }
-    .field-error.visible { display: block; }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent-emerald);
-      cursor: pointer;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-primary);
-      cursor: pointer;
-      user-select: none;
-      padding: 0.35rem 0;
-    }
-
-    .checkbox-row input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--accent-emerald);
-      cursor: pointer;
-    }
-
-    /* Lifecycle Toggle */
-    .mode-switch-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.85rem 0.95rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .mode-buttons {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.45rem;
-      background: var(--bg-surface);
-      padding: 0.28rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .mode-btn {
-      cursor: pointer;
-      border: 1px solid transparent;
-      border-radius: 5px;
-      padding: 0.5rem 0.7rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: transparent;
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
-    }
-
-    .mode-btn.active-shadow {
-      background: var(--accent-amber-bg);
-      border-color: var(--accent-amber-border);
-      color: #fcd34d;
-    }
-
-    .mode-btn.active-enforce {
-      background: var(--accent-rose-bg);
-      border-color: var(--accent-rose-border);
-      color: #fda4af;
-    }
-
-    .mode-hint {
-      margin: 0;
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-    }
-
-    /* Poka-Yoke Banner */
-    .poka-banner {
-      display: none;
-      border-radius: var(--radius-md);
-      padding: 0.8rem 0.95rem;
-      margin-bottom: 0.95rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      background: var(--accent-rose-bg);
-      border: 1px solid var(--accent-rose-border);
-      color: #fecdd3;
-    }
-    .poka-banner.visible { display: block; }
-
-    /* BIII 4-Signal Telemetry Collector */
-    .biii-panel {
-      background: rgba(7, 11, 18, 0.78);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.85rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .biii-panel-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .biii-mode-pills {
-      display: inline-flex;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 0.2rem;
-      gap: 0.2rem;
-    }
-
-    .mini-pill-btn {
-      cursor: pointer;
-      border: 1px solid transparent;
-      border-radius: 4px;
-      padding: 0.26rem 0.55rem;
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      font-weight: 600;
-      background: transparent;
-      color: var(--text-secondary);
-    }
-
-    .mini-pill-btn.active {
-      background: var(--accent-sky-bg);
-      border-color: var(--accent-sky-border);
-      color: #7dd3fc;
-    }
-
-    .signal-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.65rem;
-      margin-top: 0.6rem;
-    }
-
-    @media (min-width: 580px) {
-      .signal-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    .signal-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 0.5rem 0.65rem;
-    }
-
-    .signal-box.bottleneck {
-      border-color: var(--accent-amber-border);
-      background: rgba(245, 158, 11, 0.07);
-    }
-
-    .signal-box label {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-secondary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.25rem;
-    }
-
-    .bottleneck-badge {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: #fcd34d;
-      background: var(--accent-amber-bg);
-      border: 1px solid var(--accent-amber-border);
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      display: inline-block;
-      margin-top: 0.45rem;
-    }
-
-    .source-details {
-      margin-top: 0.7rem;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 0.6rem;
-    }
-
-    .source-details summary {
-      cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      font-weight: 600;
-      color: var(--accent-sky);
-      user-select: none;
-    }
-
-    /* Break-Glass Simulator Card */
-    .breakglass-sim-box {
-      background: rgba(168, 85, 247, 0.06);
-      border: 1px solid var(--accent-purple-border);
-      border-radius: var(--radius-md);
-      padding: 0.85rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .breakglass-fields {
-      margin-top: 0.65rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid rgba(168, 85, 247, 0.25);
-    }
-
-    /* Simulator Verdict Banner */
-    .verdict-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.95rem;
-      margin-top: 0.85rem;
-    }
-
-    .verdict-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.7rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .verdict-pill {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.34rem 0.8rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-    }
-
-    .verdict-allow {
-      background: var(--accent-emerald-bg);
-      border-color: var(--accent-emerald-border);
-      color: #6ee7b7;
-    }
-
-    .verdict-override {
-      background: var(--accent-purple-bg);
-      border-color: var(--accent-purple-border);
-      color: #d8b4fe;
-    }
-
-    .verdict-shadow {
-      background: var(--accent-amber-bg);
-      border-color: var(--accent-amber-border);
-      color: #fcd34d;
-    }
-
-    .verdict-halt {
-      background: var(--accent-rose-bg);
-      border-color: var(--accent-rose-border);
-      color: #fda4af;
-    }
-
-    .breach-list {
-      background: rgba(244, 63, 94, 0.08);
-      border: 1px solid var(--accent-rose-border);
-      border-radius: var(--radius-sm);
-      padding: 0.6rem 0.8rem;
-      margin-bottom: 0.8rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: #fda4af;
-      display: none;
-    }
-    .breach-list.visible { display: block; }
-    .breach-list div { margin: 0.18rem 0; }
-
-    /* Code Viewers & Tabs */
-    .digest-bar {
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      color: var(--text-secondary);
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 0.5rem 0.75rem;
-      margin-bottom: 0.9rem;
-      word-break: break-all;
-    }
-    .digest-bar code { color: var(--accent-emerald); font-weight: 600; }
-
-    .tabs-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .tab-btn {
-      cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.44rem 0.78rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-input);
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn:hover { color: #ffffff; border-color: var(--border-strong); }
-    .tab-btn.active {
-      background: var(--accent-emerald-bg);
-      border-color: var(--accent-emerald-border);
-      color: #6ee7b7;
-    }
-
-    .code-frame {
-      background: var(--bg-code);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .code-frame-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.48rem 0.8rem;
-      background: #0b101b;
-      border-bottom: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
+    .explain-body { font-size: 13px; color: var(--text); margin: 0 0 9px; }
+    .explain-next {
+      font-size: 12px;
       color: var(--text-muted);
-    }
-
-    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
       margin: 0;
-      padding: 0.95rem;
+    }
+    .cdr-section { margin-bottom: 14px; }
+    .cdr-chain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cdr-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 9px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .cdr-pill.ok { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .cdr-pill.warn { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .cdr-pill.halt { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+    .cdr-name { font-family: var(--font-mono); font-size: 11px; font-weight: 700; display: block; }
+    .cdr-state { font-size: 11px; font-weight: 600; display: block; margin-top: 2px; }
+    .quota-box { border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; background: var(--surface); }
+    .quota-header { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; margin-bottom: 6px; gap: 6px; }
+    .progress-track {
+      height: 10px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border);
+    }
+    .progress-sibling { background: #94a3b8; height: 100%; transition: width 0.2s ease; }
+    .progress-used { background: var(--primary); height: 100%; transition: width 0.2s ease; }
+    .progress-quarantined { background: var(--amber-solid); height: 100%; transition: width 0.2s ease; }
+    .quota-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 11px; color: var(--text-faint); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); }
+    table.registry-table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    table.registry-table th {
+      background: var(--surface-subtle);
+      color: var(--text-faint);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.registry-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table.registry-table tr:last-child td { border-bottom: none; }
+    .mode-badge {
+      display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.77rem;
-      line-height: 1.52;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .mode-badge.enforce { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .mode-badge.shadow, .mode-badge.observe { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .dev-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: start; }
+    @media (max-width: 960px) { .dev-grid { grid-template-columns: 1fr; } }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    textarea.code-editor {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.45;
+      background: #f8fafc;
+      min-height: 250px;
+      resize: vertical;
+    }
+    .status-line {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .status-line.ok { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .status-line.err { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+    .digest-box, .cli-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .box-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); }
+    .mono-value { font-family: var(--font-mono); font-size: 12px; color: var(--text); word-break: break-all; display: block; }
+    pre.preview-pre {
+      margin: 0;
+      background: #0f172a;
       color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 14px;
+      border-radius: 10px;
       overflow-x: auto;
-      max-height: 460px;
-      tab-size: 4;
+      max-height: 260px;
     }
-
-    pre.cdr-pre {
-      max-height: 220px;
-      font-size: 0.73rem;
-      padding: 0.75rem;
+    .pipeline-callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
     }
-
-    /* Non-blocking Toast */
+    .pipeline-title { font-size: 13.5px; font-weight: 700; color: #1e3a8a; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; }
+    .pipeline-why { font-size: 12px; color: #1e40af; margin: 0 0 10px; line-height: 1.45; }
+    .pipeline-steps { margin: 0; padding-left: 18px; font-size: 12px; color: var(--text); }
+    .pipeline-steps li { margin-bottom: 6px; }
+    .pipeline-steps li:last-child { margin-bottom: 0; }
+    .pipeline-steps code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #cbd5e1;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    .helper-link-btn {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      padding: 4px;
+      text-decoration: underline;
+    }
+    .helper-link-btn:hover { color: var(--primary-hover); }
+    .sandbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--amber-text);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
     .toast {
       position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      background: #0f172a;
-      border: 1px solid var(--accent-emerald-border);
-      color: #6ee7b7;
-      font-family: var(--font-mono);
-      font-size: 0.77rem;
-      padding: 0.6rem 0.95rem;
-      border-radius: var(--radius-md);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: all 0.2s ease;
       z-index: 50;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
-
-    .app-footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 1.2rem 0;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
   </style>
 </head>
 <body>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Header -->
-  <header class="app-header">
-    <div class="container header-inner">
-      <div class="header-top">
-        <div class="title-group">
-          <div class="badge-row">
-            <span class="badge badge-emerald"><span class="dot-pulse"></span> 100% Air-Gapped / Zero-CDN / Pure Integer FP4</span>
-            <span class="badge">OPA Rego v1 + RFC 8785 JCS</span>
-          </div>
-          <h1>BIGF v2.4 Gate Compiler &amp; Studio</h1>
-          <p class="subtitle">Deterministic OPA/Rego Policy, RFC 8785 (JCS) Anchor &amp; Break-Glass Runtime Generator &mdash; 100% Air-Gapped</p>
-        </div>
-
-        <div class="badge-row">
-          <button type="button" class="btn" onclick="copyActiveFile()">Copy Active File</button>
-          <button type="button" id="btn-download-sn-zip" class="btn btn-sky" onclick="downloadServiceNowZip()">
-            Export ServiceNow Bundle (.ZIP)
-          </button>
-          <button type="button" id="btn-download-zip" class="btn btn-primary" onclick="downloadDeploymentZip()">
-            Download Complete .ZIP Bundle (bigf_v24_gate_bundle.zip)
-          </button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">BIGF v3.0</span>
+        <div>
+          <h1 class="brand-title">Compiler Studio &amp; Gate Playground</h1>
+          <p class="brand-sub">Deterministic Bounded Impact Governance — Zero-Dependency Browser Studio</p>
         </div>
       </div>
-
-      <!-- Quick-Load Scenario Presets -->
-      <div class="presets-bar">
-        <span class="presets-label">Scenario Presets:</span>
-        <button type="button" class="btn btn-amber" onclick="loadPreset('m365')">
-          M365 Routing Guard (EX1550543)
-        </button>
-        <button type="button" class="btn btn-rose" onclick="loadPreset('zeroday')">
-          Zero-Day Containment (CVE-2026-124194)
-        </button>
-        <button type="button" class="btn btn-emerald" onclick="loadPreset('erp')">
-          Core ERP / Payment Rail
-        </button>
-        <button type="button" class="btn btn-sky" onclick="loadPreset('web')">
-          Standard Web Service (Tier 2)
-        </button>
-      </div>
+      <nav class="tabs" aria-label="Studio Mode Tabs">
+        <button id="tab-btn-easy" type="button" class="tab-btn active" onclick="switchTab('easy')">1. Easy Studio &amp; Simulator</button>
+        <button id="tab-btn-prod" type="button" class="tab-btn" onclick="switchTab('prod')">2. Production Gates &amp; Registry</button>
+        <button id="tab-btn-dev" type="button" class="tab-btn" onclick="switchTab('dev')">3. Engineer Export &amp; CLI</button>
+      </nav>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="container workspace">
+  <div class="prod-status-bar">
+    <div class="prod-status-inner">
+      <div class="prod-metrics">
+        <span class="live-indicator" style="background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text);"><span class="live-dot" style="background: var(--amber-solid);"></span> SIMULATED PRODUCTION REGISTRY</span>
+        <span class="sandbox-pill">Browser Sandbox / Simulated Registry</span>
+        <span class="metric-chip">Active Gates: <strong id="bar-gate-count">5</strong></span>
+        <span class="metric-chip">revocation_epoch floor: <strong id="bar-epoch">14</strong></span>
+        <span class="metric-chip">Last Atomic Swap: <strong id="bar-last-swap">2026-12-14 07:42 UTC (Finance AP Payment Gate)</strong></span>
+      </div>
+      <button type="button" class="btn-secondary" onclick="switchTab('prod')">View Production Registry &rarr;</button>
+    </div>
+  </div>
 
-    <!-- LEFT COLUMN: Step 01 Anchor Specification & Sizing Guide -->
-    <section class="panel" aria-labelledby="step1-title">
-      <div class="panel-header">
-        <div>
-          <span class="step-tag">Step 01 // Anchor Specification</span>
-          <h2 id="step1-title">BIA Anchor &amp; Runtime Invariants</h2>
+  <main class="container">
+    <section id="view-easy">
+      <div class="quickstart-bar">
+        <span class="quickstart-label">Quick-Start Scenarios:</span>
+        <div class="preset-pills" id="preset-pills">
+          <button type="button" class="preset-pill active" data-preset="normal" onclick="loadPreset('normal')">Normal Invoice Payment</button>
+          <button type="button" class="preset-pill" data-preset="weekend" onclick="loadPreset('weekend')">Weekend / After-Hours Freeze</button>
+          <button type="button" class="preset-pill" data-preset="effector_block" onclick="loadPreset('effector_block')">Defense Effector Without Human Approval</button>
+          <button type="button" class="preset-pill" data-preset="effector_override" onclick="loadPreset('effector_override')">Dual-Custody Human Override</button>
+          <button type="button" class="preset-pill" data-preset="carve_overflow" onclick="loadPreset('carve_overflow')">Parallel Sub-Quota Overflow</button>
+          <button type="button" class="preset-pill" data-preset="outage" onclick="loadPreset('outage')">Network Outage / Quarantine</button>
         </div>
-        <span class="badge">10<sup>-4</sup> Fixed-Point</span>
       </div>
 
-      <!-- Collapsible Quick Sizing Guide (B, S, T & Break-Glass) -->
-      <details class="sizing-guide">
-        <summary>
-          <span>Quick Sizing Guide: B, S, T Axes &amp; Break-Glass Protocol</span>
-          <span>[Click to Expand / Apply Tiers]</span>
-        </summary>
-        <div class="sizing-body">
-          <!-- B-Axis Sizing -->
-          <div class="sizing-section">
-            <h4 class="axis-b">1. B-Axis: Business Impact Exposure Ceiling (EUR/hr)</h4>
-            <p>Formula: <code>Lost Revenue + SLA Penalties + Incident Recovery Cost (150&ndash;250 EUR/hr per engineer)</code>.</p>
-            <table class="mini-table">
-              <thead>
-                <tr>
-                  <th>Criticality Tier</th>
-                  <th>Ceiling (EUR/hr)</th>
-                  <th>Min BIII</th>
-                  <th>Recommended Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Tier 1: Critical Core</strong><br>(Payments, Auth, Core Routing)</td>
-                  <td><code>250000.0000</code></td>
-                  <td><code>0.8000</code> / <code>0.9500</code></td>
-                  <td><code>canary_deploy, rollback_config</code></td>
-                </tr>
-                <tr>
-                  <td><strong>Tier 2: Customer Facing</strong><br>(E-Commerce, Portals, Booking)</td>
-                  <td><code>50000.0000</code></td>
-                  <td><code>0.8500</code></td>
-                  <td><code>route_shift, canary_deploy, rollback_config</code></td>
-                </tr>
-                <tr>
-                  <td><strong>Tier 3: Internal Ops</strong><br>(Reporting, Internal Tools, QA)</td>
-                  <td><code>5000.0000</code></td>
-                  <td><code>0.8000</code></td>
-                  <td><code>route_shift, canary_deploy, rollback_config, scale_out</code></td>
-                </tr>
-              </tbody>
-            </table>
-            <div class="tier-btn-row">
-              <button type="button" class="btn btn-emerald" onclick="applySizingTier('tier1')">Apply Tier 1 (250k)</button>
-              <button type="button" class="btn btn-sky" onclick="applySizingTier('tier2')">Apply Tier 2 (50k)</button>
-              <button type="button" class="btn" onclick="applySizingTier('tier3')">Apply Tier 3 (5k)</button>
+      <div class="studio-grid">
+        <article class="card">
+          <div class="card-header">
+            <div class="card-step">Step 1 — Policy Rules</div>
+            <h2 class="card-title">Define Your Guardrails</h2>
+            <p class="card-desc">Configure domain unit, profile version, hard ceilings, and weekend schedule rules.</p>
+          </div>
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="rule-profile-id">Profile ID</label>
+              <input id="rule-profile-id" type="text" value="bigf.finance.ap.v3" oninput="evaluateLive()" />
+            </div>
+            <div>
+              <label class="field-label" for="rule-version">Profile Version</label>
+              <input id="rule-version" type="text" value="3.0" placeholder="3.0" oninput="evaluateLive()" />
             </div>
           </div>
-
-          <!-- S-Axis Sizing -->
-          <div class="sizing-section">
-            <h4 class="axis-s">2. S-Axis: Minimum BIII Threshold &amp; 4-Signal Checklist</h4>
-            <ul>
-              <li><code>0.8000</code> <strong>Canonical Baseline:</strong> Standard production floor; allows 20% headroom variance while halting cascades.</li>
-              <li><code>0.8500</code> <strong>Balanced High Integrity:</strong> Recommended for customer-facing web &amp; commerce services.</li>
-              <li><code>0.9500</code> <strong>Zero-Tolerance Critical Core:</strong> Max 5% error/saturation margin for payment rails &amp; core identity.</li>
-              <li><strong>4-Signal Checklist:</strong> <code>S_telemetry</code> (&lt;30s heartbeat or drops to <code>0.4000</code>), <code>S_dependency</code> (upstream <code>1 - 5xx_rate</code>), <code>S_capacity</code> (CPU/queue/SLO burn headroom), <code>S_drift</code> (live SHA-256 matches GitOps).</li>
-            </ul>
-          </div>
-
-          <!-- T-Axis Sizing -->
-          <div class="sizing-section">
-            <h4 class="axis-t">3. T-Axis: Temporal Bounds &amp; Change Freeze Windows</h4>
-            <ul>
-              <li><strong>Autonomous Bots / Auto-Remediation:</strong> <code>60&ndash;300s</code> TTL so stale mandates expire before telemetry drifts.</li>
-              <li><strong>CI/CD Deployment Pipelines:</strong> <code>900&ndash;1800s</code> TTL (sufficient for canary bake + automated rollback).</li>
-              <li><strong>Friday Afternoon / Weekend Freeze:</strong> Blocks routine non-emergency mutations during low-staffing windows.</li>
-            </ul>
-          </div>
-
-          <!-- Break-Glass Emergency Protocol -->
-          <div class="sizing-section">
-            <h4 class="axis-bg">4. Break-Glass Emergency Protocol (Deterministic Override)</h4>
-            <ul>
-              <li><strong>Never disable the gate globally.</strong> Issue a short-lived, commander-attributed emergency token (max <code>900s</code> / 15 min) bound strictly to a single <code>change_id</code>.</li>
-              <li>Logs <code>OVERRIDE_ACTIVE</code> with commander identity and live <code>BIII</code> into the <strong>Canonical Decision Record (CDR)</strong> and auto-reverts to <code>ENFORCE</code> upon TTL expiry.</li>
-            </ul>
-          </div>
-        </div>
-      </details>
-
-      <div id="poka-banner" class="poka-banner" role="alert">
-        <strong>COMPILATION HALTED (POKA-YOKE):</strong> Fix invalid fixed-point or boundary fields below before exporting artifacts.
-      </div>
-
-      <!-- Service Identity & Environment -->
-      <div class="form-grid-2" style="margin-bottom: 0.95rem;">
-        <div class="field">
-          <label for="cfg-service-id">Service ID</label>
-          <input id="cfg-service-id" type="text" value="m365-core-routing" oninput="onConfigChange()" />
-          <span id="err-service-id" class="field-error">Required: 2-64 alphanumeric, hyphen, or underscore chars.</span>
-        </div>
-        <div class="field">
-          <label for="cfg-environment">Environment</label>
-          <select id="cfg-environment" onchange="onConfigChange()">
-            <option value="production" selected>production</option>
-            <option value="staging">staging</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- B-Axis -->
-      <div class="axis-card">
-        <h3 class="axis-title axis-b">
-          <span>B-Axis // Business Impact Ceiling</span>
-          <span>Format: ^\d+\.\d{4}$</span>
-        </h3>
-
-        <div class="field">
-          <label for="cfg-max-impact">
-            <span>Max Exposure Ceiling (EUR/hr)</span>
-            <span id="scaled-impact-hint" style="color: var(--text-muted);">= 2500000000 int</span>
-          </label>
-          <input id="cfg-max-impact" type="text" value="250000.0000" onblur="enforceFp4Blur(this, false)" oninput="onConfigChange()" />
-          <span id="err-max-impact" class="field-error">Must match exact 4-decimal fixed-point format (e.g. 250000.0000).</span>
-        </div>
-
-        <div class="field">
-          <label for="cfg-allowed-actions">Allowed Actions (comma-separated)</label>
-          <input id="cfg-allowed-actions" type="text" value="canary_deploy, rollback_config" oninput="onConfigChange()" />
-          <span id="err-allowed-actions" class="field-error">Provide at least one valid action identifier.</span>
-        </div>
-      </div>
-
-      <!-- S-Axis -->
-      <div class="axis-card">
-        <h3 class="axis-title axis-s">
-          <span>S-Axis // Situational Telemetry Integrity</span>
-          <span>Format: 0.0000 &ndash; 1.0000</span>
-        </h3>
-
-        <div class="field">
-          <label for="cfg-min-biii">
-            <span>Minimum BIII Threshold</span>
-            <span id="scaled-biii-hint" style="color: var(--text-muted);">= 8000 int</span>
-          </label>
-          <input id="cfg-min-biii" type="text" value="0.8000" onblur="enforceFp4Blur(this, true)" oninput="onConfigChange()" />
-          <span id="err-min-biii" class="field-error">Must be 0.0000 to 1.0000 with 4 decimals (e.g. 0.8000).</span>
-        </div>
-      </div>
-
-      <!-- T-Axis & Break-Glass Bounds -->
-      <div class="axis-card">
-        <h3 class="axis-title axis-t">
-          <span>T-Axis // Temporal Bounds &amp; Break-Glass Cap</span>
-          <span>Hard Expiry</span>
-        </h3>
-
-        <div class="form-grid-2" style="margin-bottom: 0.65rem;">
           <div class="field">
-            <label for="cfg-max-ttl">Max Authorization TTL (sec)</label>
-            <input id="cfg-max-ttl" type="number" min="1" max="86400" value="300" oninput="onConfigChange()" />
-            <span id="err-max-ttl" class="field-error">Integer 1&ndash;86400 seconds.</span>
+            <label class="field-label" for="rule-domain">Domain / Impact Unit (12 Canonical Units)</label>
+            <select id="rule-domain" onchange="onDomainChange()"></select>
+            <div id="mhc-badge" class="mhc-badge hidden">
+              <span>&#128274; Meaningful Human Control: Kinetic effector actions enforce max_single = 0 by default.</span>
+            </div>
+          </div>
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="rule-max-single">Single-Action Limit (max_single)</label>
+              <input id="rule-max-single" type="number" min="0" step="1" value="5000" oninput="evaluateLive()" />
+            </div>
+            <div>
+              <label class="field-label" for="rule-max-window">Window Limit (max_window)</label>
+              <input id="rule-max-window" type="number" min="0" step="1" value="25000" oninput="evaluateLive()" />
+            </div>
           </div>
           <div class="field">
-            <label for="cfg-bg-max-ttl">Break-Glass Max Override TTL (cap 900s)</label>
-            <input id="cfg-bg-max-ttl" type="number" min="60" max="900" value="900" oninput="onConfigChange()" />
-            <span id="err-bg-max-ttl" class="field-error">Integer 60&ndash;900 seconds (hard max 15m).</span>
+            <label class="field-label" for="rule-schedule">Weekend &amp; After-Hours Schedule Rule</label>
+            <select id="rule-schedule" onchange="onScheduleChange()">
+              <option value="24_7">24/7 Allowed</option>
+              <option value="weekend_freeze">Weekend Freeze (Sat &amp; Sun Blocked)</option>
+              <option value="business_hours">Business Hours Only (Mon–Fri 08:00–17:00)</option>
+              <option value="weekend_reduced">Weekend Reduced Cap</option>
+            </select>
           </div>
-        </div>
+          <div id="weekend-cap-field" class="field hidden">
+            <label class="field-label" for="rule-weekend-cap">Weekend Single-Action Cap</label>
+            <input id="rule-weekend-cap" type="number" min="0" step="1" value="250" oninput="evaluateLive()" />
+            <div class="hint-text">Reduced single-action limit applied automatically on Saturdays &amp; Sundays.</div>
+          </div>
+          <div class="field">
+            <label class="field-label">Rollout Mode</label>
+            <div class="seg-group" id="mode-group">
+              <button type="button" class="seg-btn" data-mode="observe" onclick="setMode('observe')">observe</button>
+              <button type="button" class="seg-btn" data-mode="shadow" onclick="setMode('shadow')">shadow</button>
+              <button type="button" class="seg-btn active" data-mode="enforce" onclick="setMode('enforce')">enforce</button>
+            </div>
+            <div class="hint-text" id="mode-hint">Enforce: Actively blocks any action that violates your guardrails.</div>
+          </div>
+        </article>
 
-        <label class="checkbox-row" for="cfg-block-friday">
-          <input id="cfg-block-friday" type="checkbox" checked onchange="onConfigChange()" />
-          <span>Block Routine Mutations on Friday Afternoon / Weekend</span>
-        </label>
-      </div>
+        <article class="card">
+          <div class="card-header">
+            <div class="card-step">Step 2 — Action Request</div>
+            <h2 class="card-title">Test an Action</h2>
+            <p class="card-desc">Simulate time of day, sub-quota carving slices, telemetry health, and human break-glass.</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="sim-amount">
+              <span>Action Amount</span>
+              <span id="sim-unit-label" style="font-family: var(--font-mono); font-size: 12px; color: var(--primary);">EUR</span>
+            </label>
+            <input id="sim-amount" type="number" min="0" step="1" value="500" oninput="evaluateLive()" />
+          </div>
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="sim-parent-free">Parent Free Slice (Q_A_free)</label>
+              <input id="sim-parent-free" type="number" min="0" step="1" value="10000" oninput="evaluateLive()" />
+            </div>
+            <div>
+              <label class="field-label" for="sim-sibling-slice">Sibling Parallel Slice (Q_B + Q_C)</label>
+              <input id="sim-sibling-slice" type="number" min="0" step="1" value="2000" oninput="evaluateLive()" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Simulated Time</label>
+            <div class="seg-group" id="time-group">
+              <button type="button" class="seg-btn active" data-time="business" onclick="setTime('business')">Tue 14:00 (Business)</button>
+              <button type="button" class="seg-btn" data-time="night" onclick="setTime('night')">Wed 02:30 (After-Hours)</button>
+              <button type="button" class="seg-btn" data-time="weekend" onclick="setTime('weekend')">Sat 15:00 (Weekend)</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Network / Telemetry State</label>
+            <div class="seg-group four-col" id="status-group">
+              <button type="button" class="seg-btn active" data-status="HEALTHY" onclick="setStatus('HEALTHY')">HEALTHY</button>
+              <button type="button" class="seg-btn" data-status="DEGRADED_GRACE" onclick="setStatus('DEGRADED_GRACE')">DEGRADED_GRACE</button>
+              <button type="button" class="seg-btn" data-status="OFFLINE_UNVERIFIED" onclick="setStatus('OFFLINE_UNVERIFIED')">OFFLINE_UNVERIFIED</button>
+              <button type="button" class="seg-btn" data-status="WAL_SYNC_TIMEOUT" onclick="setStatus('WAL_SYNC_TIMEOUT')">WAL_SYNC_TIMEOUT</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Dual-Custody Human Break-Glass Approvers</label>
+            <div class="seg-group" id="approvers-group">
+              <button type="button" class="seg-btn active" data-approvers="0" onclick="setApprovers(0)">0 Approvers</button>
+              <button type="button" class="seg-btn" data-approvers="1" onclick="setApprovers(1)">1 Approver</button>
+              <button type="button" class="seg-btn" data-approvers="2" onclick="setApprovers(2)">2 Distinct Approvers</button>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" onclick="evaluateLive()">Evaluate Action</button>
+        </article>
 
-      <!-- Lifecycle Enforcement Mode Toggle -->
-      <div class="mode-switch-box">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--text-secondary);">
-            Enforcement Mode
-          </span>
-          <span id="mode-badge" class="badge">ENFORCE</span>
-        </div>
-
-        <div class="mode-buttons" role="group" aria-label="Enforcement mode">
-          <button type="button" id="btn-mode-shadow" class="mode-btn" onclick="setEnforcementMode('SHADOW')">
-            SHADOW (Audit Only)
-          </button>
-          <button type="button" id="btn-mode-enforce" class="mode-btn active-enforce" onclick="setEnforcementMode('ENFORCE')">
-            ENFORCE (403 Hard Halt)
-          </button>
-        </div>
-
-        <p id="mode-hint" class="mode-hint">
-          <strong>ENFORCE Mode:</strong> Production Hard Halt &mdash; blocks invariant breaches with HTTP 403 unless a valid Break-Glass emergency token is presented.
-        </p>
+        <article class="card">
+          <div class="card-header">
+            <div class="card-step">Step 3 — Gate Verdict</div>
+            <h2 class="card-title">Gate Decision &amp; Plain-English Explanation</h2>
+            <p class="card-desc">Deterministic boundary verdict, assurance chain, and production promotion.</p>
+          </div>
+          <div id="verdict-banner" class="verdict-banner green">
+            <div class="verdict-top">
+              <span id="verdict-title" class="verdict-title">200_ALLOW_PRIMARY</span>
+              <span id="verdict-latency" style="font-family: var(--font-mono); font-size: 11px; font-weight: 700;">N/A (simulated)</span>
+            </div>
+            <span id="verdict-reason" class="reason-pill">OK_BOUNDED_PRIMARY</span>
+          </div>
+          <div class="explain-box">
+            <h3 class="explain-heading">What Happened &amp; Why</h3>
+            <p id="explain-why" class="explain-body"></p>
+            <p id="explain-next" class="explain-next"></p>
+          </div>
+          <div class="cdr-section">
+            <div class="explain-heading" style="margin-bottom: 6px;">3-Record Cryptographic Assurance Chain</div>
+            <div class="cdr-chain">
+              <div id="cdr-auth" class="cdr-pill ok">
+                <span class="cdr-name">CDR-AUTH</span>
+                <span id="cdr-auth-state" class="cdr-state">Issued</span>
+              </div>
+              <div id="cdr-exec" class="cdr-pill ok">
+                <span class="cdr-name">CDR-EXEC</span>
+                <span id="cdr-exec-state" class="cdr-state">Dispatched</span>
+              </div>
+              <div id="cdr-outcome" class="cdr-pill ok">
+                <span class="cdr-name">CDR-OUTCOME</span>
+                <span id="cdr-outcome-state" class="cdr-state">Committed</span>
+              </div>
+            </div>
+          </div>
+          <div class="quota-box">
+            <div class="quota-header">
+              <span>Sub-Quota Carving &amp; Quarantine</span>
+              <span id="quota-summary" style="font-family: var(--font-mono);">2,500 / 10,000 EUR</span>
+            </div>
+            <div class="progress-track">
+              <div id="quota-bar-sibling" class="progress-sibling" style="width: 20%;"></div>
+              <div id="quota-bar-used" class="progress-used" style="width: 5%;"></div>
+              <div id="quota-bar-quar" class="progress-quarantined" style="width: 0%;"></div>
+            </div>
+            <div class="quota-legend">
+              <span>&#9632; Sibling Slice (Q_B+Q_C)</span>
+              <span style="color: var(--primary);">&#9632; Current Action</span>
+              <span style="color: var(--amber-solid);">&#9632; Quarantined</span>
+            </div>
+          </div>
+          <button type="button" class="btn-promote" onclick="promoteCurrentToProduction()">Simulate Atomic Swap in Registry</button>
+          <button type="button" class="helper-link-btn" onclick="switchTab('dev')">Need an official signed production bundle (policy.bundle.sig)? See 4-step CLI &amp; HSM guide &rarr;</button>
+        </article>
       </div>
     </section>
 
-    <!-- RIGHT COLUMN: Step 02 Simulator + Step 03 Artifacts -->
-    <div class="right-column">
-
-      <!-- STEP 02: Live 'What-If' Runtime Simulator -->
-      <section class="panel" aria-labelledby="step2-title">
-        <div class="panel-header">
-          <div>
-            <span class="step-tag" style="color: var(--accent-sky);">Step 02 // Runtime Sandbox</span>
-            <h2 id="step2-title">Live "What-If" Runtime Simulator &amp; BIII Collector</h2>
+    <section id="view-prod" class="hidden">
+      <div class="quickstart-bar">
+        <div>
+          <span class="quickstart-label" style="display: block; margin-bottom: 2px;">Live Production Policy Registry (Atomic Swap)</span>
+          <div style="font-size: 13px; color: var(--text-muted);">
+            Inspect active production gates, caps, schedule policies, and revocation epochs — or load any gate into Step 1 to modify and promote.
           </div>
-          <span class="badge">Pure Integer FP4</span>
         </div>
+        <button type="button" class="btn-primary" style="width: auto;" onclick="promoteCurrentToProduction()">+ Promote Current Studio Rules (Atomic Swap)</button>
+      </div>
+      <article class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <div class="card-step">Active Production Endpoints</div>
+          <h2 class="card-title">Production Gate Registry</h2>
+          <p class="card-desc">Currently enforced policy bundles across enterprise, AI compute, and defense C2 boundaries.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="registry-table">
+            <thead>
+              <tr>
+                <th>Gate Name</th>
+                <th>Profile ID</th>
+                <th>Active Version</th>
+                <th>Rollout Mode</th>
+                <th>Impact Unit</th>
+                <th>Max Single / Max Window</th>
+                <th>Weekend / Schedule Policy</th>
+                <th>revocation_epoch</th>
+                <th>Last Updated</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="prod-gates-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-header">
+          <div class="card-step">Immutable Ledger</div>
+          <h2 class="card-title">Recent Production Gate Adjustments (Atomic Swap Audit Log)</h2>
+          <p class="card-desc">Every zero-downtime Atomic Swap logs version transitions, JCS bundle SHA-256 prefixes, and bound deltas.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="registry-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Gate Name</th>
+                <th>Version Transition</th>
+                <th>Bundle SHA-256 Prefix</th>
+                <th>Summary of Changed Bounds / Schedules</th>
+              </tr>
+            </thead>
+            <tbody id="prod-audit-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
 
-        <div class="form-grid-2" style="margin-bottom: 0.8rem;">
+    <section id="view-dev" class="hidden">
+      <div class="dev-grid">
+        <article class="card">
+          <div class="card-header">
+            <div class="card-step">Declarative Input</div>
+            <h2 class="card-title">Import / Edit Custom Profile (JSON or YAML)</h2>
+            <p class="card-desc">Validate any BIGF v3.0 profile against fail-closed invariants and load into Easy Studio.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" onclick="loadYamlTemplate('finance')">Sample Finance AP YAML</button>
+            <button type="button" class="btn-secondary" onclick="loadYamlTemplate('defense')">Sample Defense C2 YAML</button>
+            <button type="button" class="btn-secondary" onclick="loadYamlTemplate('compute')">Sample AI Compute JSON</button>
+          </div>
           <div class="field">
-            <label for="sim-action">Proposed Action</label>
-            <select id="sim-action" onchange="runSimulator()">
-              <option value="canary_deploy">canary_deploy</option>
-            </select>
+            <textarea id="dev-profile-text" class="code-editor" spellcheck="false"></textarea>
           </div>
-          <div class="field">
-            <label for="sim-change-id">Request Change ID</label>
-            <input id="sim-change-id" type="text" value="CHG-2026-1113-01" oninput="runSimulator()" />
+          <button type="button" class="btn-primary" onclick="validateAndLoadProfile()">Validate &amp; Load into Studio</button>
+          <div id="dev-status-line" class="status-line">Ready. Edit YAML or JSON above and click "Validate &amp; Load into Studio".</div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <div class="card-step">Compiled Artifacts</div>
+            <h2 class="card-title">RFC 8785 JCS Bundle &amp; OPA CLI</h2>
+            <p class="card-desc">Live Web Crypto SHA-256 digest, ready-to-run OPA commands, and downloadable artifacts.</p>
           </div>
-        </div>
-
-        <div class="form-grid-2" style="margin-bottom: 0.8rem;">
-          <div class="field">
-            <label for="sim-blast">
-              <span>Estimated Change Exposure (EUR/hr)</span>
-              <span id="sim-blast-display" style="color: var(--accent-emerald);">45000.0000</span>
-            </label>
-            <input id="sim-blast" type="range" min="0" max="600000" step="2500" value="45000" oninput="runSimulator()" />
+          <div class="pipeline-callout">
+            <h3 class="pipeline-title">&#128272; How to Promote to Production Officially (4-Step Canonical Pipeline)</h3>
+            <p class="pipeline-why">
+              <strong>Why browser signing is disabled:</strong> This Playground runs 100% client-side with zero server state. To prevent key exposure, private Tier 0/1 Ed25519 signing keys remain exclusively in your HSM, TPM, or offline signing environment.
+            </p>
+            <ol class="pipeline-steps">
+              <li><strong>Export or author declarative profile (YAML/JSON):</strong> Download <code>policy.bundle.json</code> below or save your YAML profile from the left editor.</li>
+              <li><strong>Run canonical Python compiler:</strong> Execute <code>python compile_bigf_profile.py profile.json</code> to enforce fail-closed invariants (such as <code>max_single == 0</code> for <code>effector_actions</code>), emit RFC 8785 JCS JSON, and compute the canonical <code>bundle_sha256</code>.</li>
+              <li><strong>Sign with organization Tier 0/1 Ed25519 key:</strong> Sign the canonical JCS bytes via HSM, OpenSSL, or Cosign and bind the monotonic <code>revocation_epoch</code> floor to produce <code>policy.bundle.sig</code>.</li>
+              <li><strong>Verify OPA v1 conformance before Atomic Swap:</strong> Run <code>opa test bigf_v3_0_gate.rego bigf_v3_0_profile_test.rego -v</code> to verify zero regressions before swapping the active pointer in your Policy Registry.</li>
+            </ol>
           </div>
-
-          <div class="field">
-            <label for="sim-age">
-              <span>Token Age Seconds</span>
-              <span id="sim-age-display" style="color: var(--text-primary);">45s</span>
-            </label>
-            <input id="sim-age" type="number" min="0" max="7200" value="45" oninput="runSimulator()" />
-          </div>
-        </div>
-
-        <div style="margin-bottom: 0.8rem;">
-          <label class="checkbox-row" for="sim-is-freeze">
-            <input id="sim-is-freeze" type="checkbox" onchange="runSimulator()" />
-            <span>Is Friday Afternoon / Freeze Window? (Simulated Clock)</span>
-          </label>
-        </div>
-
-        <!-- S-Axis BIII Telemetry Collector -->
-        <div class="biii-panel">
-          <div class="biii-panel-top">
-            <div>
-              <span style="font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700; color: var(--accent-sky);">
-                Live Telemetry BIII:
-              </span>
-              <span id="sim-biii-display" style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--accent-emerald); margin-left: 0.3rem;">
-                0.9400
-              </span>
+          <div class="digest-box">
+            <div class="box-top">
+              <span class="box-label">Browser Preview SHA-256 Digest (Non-Signing Preview)</span>
+              <button type="button" class="btn-secondary" onclick="copyById('dev-digest-val', 'bundle_sha256 digest')">Copy</button>
             </div>
-
-            <div class="biii-mode-pills" role="group" aria-label="BIII input mode">
-              <button type="button" id="btn-biii-signals" class="mini-pill-btn active" onclick="setBiiiCalcMode('signals')">
-                Compute from 4 Telemetry Signals (min)
-              </button>
-              <button type="button" id="btn-biii-direct" class="mini-pill-btn" onclick="setBiiiCalcMode('direct')">
-                Direct BIII Slider
-              </button>
+            <code id="dev-digest-val" class="mono-value">sha256:computing...</code>
+          </div>
+          <div class="cli-box">
+            <div class="box-top">
+              <span class="box-label">1. OPA Unit &amp; Adversarial Test Command (opa test)</span>
+              <button type="button" class="btn-secondary" onclick="copyById('cli-test-cmd', 'opa test command')">Copy</button>
             </div>
+            <code id="cli-test-cmd" class="mono-value">opa test bigf_v3_0_gate.rego bigf_v3_0_profile_test.rego -v</code>
           </div>
-
-          <!-- 4-Signal Mode -->
-          <div id="biii-signals-container">
-            <div style="font-family: var(--font-mono); font-size: 0.69rem; color: var(--text-muted);">
-              Exact integer minimum: <code>BIII = min(S_telemetry, S_dependency, S_capacity, S_drift)</code>
+          <div class="cli-box">
+            <div class="box-top">
+              <span class="box-label">2. OPA Policy Gate Decision Evaluation (opa eval)</span>
+              <button type="button" class="btn-secondary" onclick="copyById('cli-eval-cmd', 'opa eval command')">Copy</button>
             </div>
-
-            <div class="signal-grid">
-              <div id="sig-box-telemetry" class="signal-box">
-                <label for="sig-telemetry">
-                  <span>S_telemetry (Freshness)</span>
-                  <span id="sig-telemetry-val">0.9800</span>
-                </label>
-                <input id="sig-telemetry" type="range" min="0.0000" max="1.0000" step="0.0100" value="0.9800" oninput="runSimulator()" />
-              </div>
-
-              <div id="sig-box-dependency" class="signal-box">
-                <label for="sig-dependency">
-                  <span>S_dependency (Upstream)</span>
-                  <span id="sig-dependency-val">0.9400</span>
-                </label>
-                <input id="sig-dependency" type="range" min="0.0000" max="1.0000" step="0.0100" value="0.9400" oninput="runSimulator()" />
-              </div>
-
-              <div id="sig-box-capacity" class="signal-box">
-                <label for="sig-capacity">
-                  <span>S_capacity (SLO Headroom)</span>
-                  <span id="sig-capacity-val">0.9600</span>
-                </label>
-                <input id="sig-capacity" type="range" min="0.0000" max="1.0000" step="0.0100" value="0.9600" oninput="runSimulator()" />
-              </div>
-
-              <div id="sig-box-drift" class="signal-box">
-                <label for="sig-drift">
-                  <span>S_drift (GitOps/SHA-256)</span>
-                  <span id="sig-drift-val">0.9900</span>
-                </label>
-                <input id="sig-drift" type="range" min="0.0000" max="1.0000" step="0.0100" value="0.9900" oninput="runSimulator()" />
-              </div>
+            <code id="cli-eval-cmd" class="mono-value">opa eval -d bigf_v3_0_gate.rego -i simulated_input.json "data.bigf.v3_0.gate.decision"</code>
+          </div>
+          <div class="btn-row" style="margin-top: 12px;">
+            <button type="button" class="btn-secondary" onclick="downloadArtifact('bundle')">Download policy.bundle.json</button>
+            <button type="button" class="btn-secondary" onclick="downloadArtifact('rego')">Download bigf_v3_0_profile_test.rego</button>
+            <button type="button" class="btn-secondary" onclick="downloadArtifact('input')">Download simulated_input.json</button>
+          </div>
+          <div class="field" style="margin-top: 12px;">
+            <div class="box-top">
+              <span class="box-label">Live Compiled RFC 8785 JCS Canonical JSON Bundle</span>
+              <button type="button" class="btn-secondary" onclick="copyArtifact('bundle')">Copy JSON</button>
             </div>
-
-            <div id="biii-bottleneck-indicator" class="bottleneck-badge">
-              Bottleneck Signal: S_dependency (0.9400)
-            </div>
+            <pre id="dev-preview-pre" class="preview-pre"></pre>
           </div>
-
-          <!-- Direct BIII Slider Mode -->
-          <div id="biii-direct-container" style="display: none; margin-top: 0.45rem;">
-            <input id="sim-biii" type="range" min="0.0000" max="1.0000" step="0.0100" value="0.9400" oninput="runSimulator()" />
-          </div>
-
-          <!-- Expandable Telemetry Data-Source Table -->
-          <details class="source-details">
-            <summary>Where does BIII come from? (Production Data-Source Table)</summary>
-            <div style="overflow-x: auto;">
-              <table class="mini-table">
-                <thead>
-                  <tr>
-                    <th>Signal</th>
-                    <th>Telemetry Source</th>
-                    <th>10<sup>-4</sup> Integer Derivation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style="color: var(--accent-sky); font-weight: 700;">S_telemetry</td>
-                    <td>Prometheus, Datadog, Azure Monitor, CloudWatch</td>
-                    <td><code>healthy_targets / total_targets</code>; drops to <code>0.4000</code> if heartbeat &gt; 30s (prevents blind flight).</td>
-                  </tr>
-                  <tr>
-                    <td style="color: var(--accent-sky); font-weight: 700;">S_dependency</td>
-                    <td>Service Health APIs, BGP/DNS probes, Edge Auth</td>
-                    <td><code>1.0000 - upstream_5xx_error_rate</code> across critical upstream dependencies.</td>
-                  </tr>
-                  <tr>
-                    <td style="color: var(--accent-sky); font-weight: 700;">S_capacity</td>
-                    <td>Kubernetes Metrics API, Envoy/HAProxy/ALB, SLO burn</td>
-                    <td><code>1.0000 - max(cpu_sat, queue_ratio, error_budget_burn)</code>; halts recovery surge loops.</td>
-                  </tr>
-                  <tr>
-                    <td style="color: var(--accent-sky); font-weight: 700;">S_drift</td>
-                    <td>ArgoCD, Flux, Terraform State, CMDB / SHA-256</td>
-                    <td><code>1.0000</code> when live runtime hash matches GitOps/BIA anchor; drops on unapproved drift.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
-        </div>
-
-        <!-- Break-Glass Emergency Override Simulator -->
-        <div class="breakglass-sim-box">
-          <label class="checkbox-row" for="sim-bg-present" style="color: #e9d5ff; font-weight: 700;">
-            <input id="sim-bg-present" type="checkbox" style="accent-color: var(--accent-purple);" onchange="toggleBreakGlassFields()" />
-            <span>Present Break-Glass Emergency Token</span>
-          </label>
-
-          <div id="sim-bg-fields" class="breakglass-fields" style="display: none;">
-            <div class="form-grid-2" style="margin-bottom: 0.55rem;">
-              <div class="field">
-                <label for="sim-bg-commander">Commander ID</label>
-                <input id="sim-bg-commander" type="text" value="incident-cmdr-01" oninput="runSimulator()" />
-              </div>
-              <div class="field">
-                <label for="sim-bg-age">Break-Glass Token Age Seconds</label>
-                <input id="sim-bg-age" type="number" min="0" max="3600" value="120" oninput="runSimulator()" />
-              </div>
-            </div>
-            <label class="checkbox-row" for="sim-bg-bound">
-              <input id="sim-bg-bound" type="checkbox" checked style="accent-color: var(--accent-purple);" onchange="runSimulator()" />
-              <span>Token Bound to Current Change ID</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Live Verdict & CDR -->
-        <div class="verdict-box">
-          <div class="verdict-header">
-            <span style="font-family: var(--font-mono); font-size: 0.73rem; text-transform: uppercase; color: var(--text-secondary);">
-              Runtime Gate Decision
-            </span>
-            <span id="sim-verdict-pill" class="verdict-pill verdict-allow">200 ALLOW</span>
-          </div>
-
-          <div id="sim-breach-list" class="breach-list"></div>
-
-          <div class="code-frame">
-            <div class="code-frame-bar">
-              <span>Canonical Decision Record (CDR) &mdash; Live Preview</span>
-              <span>RFC 8785 JCS</span>
-            </div>
-            <pre id="sim-cdr-pre" class="cdr-pre"></pre>
-          </div>
-        </div>
-      </section>
-
-      <!-- STEP 03: Generated Plug & Play Deployment Artifacts -->
-      <section class="panel" aria-labelledby="step3-title">
-        <div class="panel-header">
-          <div>
-            <span class="step-tag">Step 03 // Deterministic Build Output</span>
-            <h2 id="step3-title">Plug &amp; Play Deployment Artifacts</h2>
-          </div>
-          <span class="badge">5 Files Ready</span>
-        </div>
-
-        <div class="digest-bar">
-          <strong>anchor_sha256 (RFC 8785 JCS):</strong> <code id="anchor-sha256-label">computing...</code>
-        </div>
-
-        <div class="tabs-bar" role="tablist">
-          <button type="button" id="tab-bia_anchor.json" class="tab-btn active" onclick="selectArtifactTab('bia_anchor.json')">
-            bia_anchor.json
-          </button>
-          <button type="button" id="tab-bigf_gate.rego" class="tab-btn" onclick="selectArtifactTab('bigf_gate.rego')">
-            bigf_gate.rego
-          </button>
-          <button type="button" id="tab-bigf_gate_test.rego" class="tab-btn" onclick="selectArtifactTab('bigf_gate_test.rego')">
-            bigf_gate_test.rego
-          </button>
-          <button type="button" id="tab-collect_biii.py" class="tab-btn" onclick="selectArtifactTab('collect_biii.py')">
-            collect_biii.py
-          </button>
-          <button type="button" id="tab-DEPLOY_GUIDE.md" class="tab-btn" onclick="selectArtifactTab('DEPLOY_GUIDE.md')">
-            DEPLOY_GUIDE.md
-          </button>
-        </div>
-
-        <div class="code-frame">
-          <div class="code-frame-bar">
-            <span id="active-file-name">bia_anchor.json</span>
-            <span id="active-file-desc">RFC 8785 Canonical JSON + SHA-256 Digest</span>
-          </div>
-          <pre id="artifact-viewer"></pre>
-        </div>
-      </section>
-
-    </div>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <footer class="app-footer">
-    <div class="container">
-      BIGF v2.4 Gate Compiler &amp; Studio &bull; Zero-CDN Air-Gapped Single-File Artifact &bull; Pure Integer 10<sup>-4</sup> Fixed-Point Arithmetic
-    </div>
-  </footer>
+  <div id="toast" class="toast"></div>
 
   <script>
-    /* ==========================================================================
-       BIGF v2.4 Gate Compiler Engine — Pure Vanilla JS (Zero External Libraries)
-       ========================================================================== */
-    "use strict";
+    const DOMAINS = [
+      { id: "finance", unit: "EUR", label: "Finance & Procurement (EUR)", maxSingle: 5000, maxWindow: 25000, profileId: "bigf.finance.ap.v3", defaultAmount: 500 },
+      { id: "data", unit: "records", label: "Data & Privacy (records)", maxSingle: 500, maxWindow: 5000, profileId: "bigf.data.gdpr.v3", defaultAmount: 100 },
+      { id: "devops", unit: "prod_changes", label: "IT & Cloud Operations (prod_changes)", maxSingle: 3, maxWindow: 15, profileId: "bigf.devops.prod.v3", defaultAmount: 1 },
+      { id: "external", unit: "external_calls", label: "External Integrations (external_calls)", maxSingle: 50, maxWindow: 500, profileId: "bigf.api.egress.v3", defaultAmount: 10 },
+      { id: "iam", unit: "privilege_grants", label: "Identity & Access (privilege_grants)", maxSingle: 1, maxWindow: 5, profileId: "bigf.iam.grants.v3", defaultAmount: 1 },
+      { id: "destructive", unit: "destructive_ops", label: "Destructive Operations (destructive_ops)", maxSingle: 1, maxWindow: 3, profileId: "bigf.storage.purge.v3", defaultAmount: 1 },
+      { id: "compute", unit: "compute_tokens", label: "Compute & AI Cost (compute_tokens)", maxSingle: 250000, maxWindow: 2000000, profileId: "bigf.ai.compute.v3", defaultAmount: 50000 },
+      { id: "vouchers", unit: "vouchers", label: "Commercial & Retail (vouchers)", maxSingle: 200, maxWindow: 2000, profileId: "bigf.retail.vouchers.v3", defaultAmount: 25 },
+      { id: "ot", unit: "actuations", label: "Cyber-Physical / OT (actuations)", maxSingle: 2, maxWindow: 10, profileId: "bigf.ot.plc.v3", defaultAmount: 1 },
+      { id: "brand", unit: "reputation_units", label: "Brand & Communications (reputation_units)", maxSingle: 10, maxWindow: 50, profileId: "bigf.comms.broadcast.v3", defaultAmount: 5 },
+      { id: "effector", unit: "effector_actions", label: "Defense & C2 Effectors (effector_actions — MHC)", maxSingle: 0, maxWindow: 5, profileId: "bigf.defense.effector.v3", defaultAmount: 1 },
+      { id: "classified", unit: "classified_dispatches", label: "Defense & Intelligence (classified_dispatches)", maxSingle: 5, maxWindow: 20, profileId: "bigf.defense.intel.v3", defaultAmount: 2 }
+    ];
 
-    let enforcementMode = "ENFORCE";
-    let biiiCalcMode = "signals";
-    let activeTab = "bia_anchor.json";
-    let isConfigValid = true;
-    let currentAnchorSha256 = "";
-
-    const artifacts = {
-      "bia_anchor.json": "",
-      "bigf_gate.rego": "",
-      "bigf_gate_test.rego": "",
-      "collect_biii.py": "",
-      "DEPLOY_GUIDE.md": ""
+    const state = {
+      mode: "enforce",
+      time: "business",
+      status: "HEALTHY",
+      approvers: 0,
+      epoch: 14,
+      lastResult: null,
+      gates: [
+        { name: "Finance AP Payment Gate", profileId: "bigf.finance.ap.v3", version: "3.0", mode: "enforce", unit: "EUR", maxSingle: 5000, maxWindow: 25000, schedule: "weekend_freeze", epoch: 14, updated: "2026-12-14 07:42 UTC" },
+        { name: "GDPR Customer Export Gate", profileId: "bigf.data.gdpr.v3", version: "3.0", mode: "enforce", unit: "records", maxSingle: 500, maxWindow: 5000, schedule: "business_hours", epoch: 14, updated: "2026-12-13 18:10 UTC" },
+        { name: "AI Token Burn Boundary", profileId: "bigf.ai.compute.v3", version: "3.0", mode: "enforce", unit: "compute_tokens", maxSingle: 250000, maxWindow: 2000000, schedule: "24_7", epoch: 14, updated: "2026-12-12 14:25 UTC" },
+        { name: "Defense C2 Effector Gate", profileId: "bigf.defense.effector.v3", version: "3.0", mode: "enforce", unit: "effector_actions", maxSingle: 0, maxWindow: 5, schedule: "24_7", epoch: 14, updated: "2026-12-11 09:00 UTC" },
+        { name: "Prod Deployment Canary Gate", profileId: "bigf.devops.prod.v3", version: "3.0", mode: "shadow", unit: "prod_changes", maxSingle: 3, maxWindow: 15, schedule: "weekend_reduced", epoch: 14, updated: "2026-12-10 16:40 UTC" }
+      ],
+      auditLog: [
+        { time: "2026-12-14 07:42 UTC", gate: "Finance AP Payment Gate", transition: "2.8 -> 3.0", sha: "sha256:9f84c2e1a0b7...", summary: "Enabled weekend_freeze and sub-quota carving (max_single: 5000 EUR)" },
+        { time: "2026-12-13 18:10 UTC", gate: "GDPR Customer Export Gate", transition: "2.8 -> 3.0", sha: "sha256:4d19a87c3e52...", summary: "Enforced business_hours schedule and principal vault isolation" },
+        { time: "2026-12-11 09:00 UTC", gate: "Defense C2 Effector Gate", transition: "2.8 -> 3.0", sha: "sha256:0e77b12f9c44...", summary: "Locked max_single = 0 (Meaningful Human Control + Dual-Custody Break-Glass)" }
+      ]
     };
 
-    // --------------------------------------------------------------------------
-    // 1. Pure Integer 10^-4 Fixed-Point Utilities (Zero Float Rounding)
-    // --------------------------------------------------------------------------
-    const FP4_GENERAL_REGEX = /^\d+\.\d{4}$/;
-    const FP4_BIII_REGEX = /^(0\.\d{4}|1\.0000)$/;
-
-    function parseFp4ToBigInt(str) {
-      if (!FP4_GENERAL_REGEX.test(str)) return null;
-      const parts = str.split(".");
-      return BigInt(parts[0] + parts[1]);
-    }
-
-    function formatNumberToFp4(num) {
-      const clamped = Math.max(0, Math.round(Number(num) * 10000));
-      const intPart = Math.floor(clamped / 10000);
-      const fracPart = String(clamped % 10000).padStart(4, "0");
-      return `${intPart}.${fracPart}`;
-    }
-
-    function scaledIntToFp4String(bigIntVal) {
-      const n = bigIntVal < 0n ? 0n : bigIntVal;
-      const intPart = n / 10000n;
-      const fracPart = String(n % 10000n).padStart(4, "0");
-      return `${intPart}.${fracPart}`;
-    }
-
-    // Poka-Yoke auto-formatter on blur (e.g., "250000" -> "250000.0000", "0.8" -> "0.8000")
-    function enforceFp4Blur(inputEl, clampUnit) {
-      const raw = inputEl.value.trim();
-      if (/^\d+(\.\d+)?$/.test(raw)) {
-        const parts = raw.split(".");
-        const intStr = String(BigInt(parts[0]));
-        const fracRaw = (parts[1] || "").padEnd(4, "0").slice(0, 4);
-        let formatted = `${intStr}.${fracRaw}`;
-        if (clampUnit) {
-          const scaled = parseFp4ToBigInt(formatted);
-          if (scaled !== null && scaled > 10000n) {
-            formatted = "1.0000";
-          }
-        }
-        inputEl.value = formatted;
-        onConfigChange();
-      }
-    }
-
-    // --------------------------------------------------------------------------
-    // 2. RFC 8785 (JCS) Canonicalization & Native Web Crypto SHA-256
-    // --------------------------------------------------------------------------
-    function canonicalizeJCS(value) {
-      if (value === null || typeof value !== "object") {
-        return JSON.stringify(value);
-      }
-      if (Array.isArray(value)) {
-        return "[" + value.map(item => canonicalizeJCS(item)).join(",") + "]";
-      }
-      const sortedKeys = Object.keys(value).sort();
-      const entries = sortedKeys.map(k => JSON.stringify(k) + ":" + canonicalizeJCS(value[k]));
-      return "{" + entries.join(",") + "}";
-    }
-
-    async function computeSha256Hex(text) {
-      const bytes = new TextEncoder().encode(text);
-      const digestBuffer = await crypto.subtle.digest("SHA-256", bytes);
-      const byteArr = new Uint8Array(digestBuffer);
-      let hex = "";
-      for (let i = 0; i < byteArr.length; i++) {
-        hex += byteArr[i].toString(16).padStart(2, "0");
-      }
-      return hex;
-    }
-
-    // --------------------------------------------------------------------------
-    // 3. Native Client-Side PKZIP Archive Builder (STORE + IEEE 802.3 CRC-32)
-    // --------------------------------------------------------------------------
-    const CRC32_TABLE = (() => {
-      const table = new Uint32Array(256);
-      for (let i = 0; i < 256; i++) {
-        let c = i;
-        for (let k = 0; k < 8; k++) {
-          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-        }
-        table[i] = c >>> 0;
-      }
-      return table;
-    })();
-
-    function crc32Bytes(uint8Arr) {
-      let crc = 0xFFFFFFFF;
-      for (let i = 0; i < uint8Arr.length; i++) {
-        crc = CRC32_TABLE[(crc ^ uint8Arr[i]) & 0xFF] ^ (crc >>> 8);
-      }
-      return (crc ^ 0xFFFFFFFF) >>> 0;
-    }
-
-    function getDosDateTime(dateObj) {
-      const year = Math.max(1980, dateObj.getFullYear());
-      const month = dateObj.getMonth() + 1;
-      const day = dateObj.getDate();
-      const hours = dateObj.getHours();
-      const minutes = dateObj.getMinutes();
-      const seconds = Math.floor(dateObj.getSeconds() / 2);
-
-      const dosTime = (hours << 11) | (minutes << 5) | seconds;
-      const dosDate = ((year - 1980) << 9) | (month << 5) | day;
-      return { dosTime, dosDate };
-    }
-
-    function buildPkZipBlob(fileEntries) {
-      const encoder = new TextEncoder();
-      const now = new Date();
-      const { dosTime, dosDate } = getDosDateTime(now);
-
-      const localChunks = [];
-      const centralChunks = [];
-      let offset = 0;
-
-      for (const entry of fileEntries) {
-        const nameBytes = encoder.encode(entry.name);
-        const dataBytes = encoder.encode(entry.content);
-        const crc = crc32Bytes(dataBytes);
-        const size = dataBytes.length;
-
-        const localHeader = new ArrayBuffer(30 + nameBytes.length);
-        const lv = new DataView(localHeader);
-        lv.setUint32(0, 0x04034B50, true);
-        lv.setUint16(4, 20, true);
-        lv.setUint16(6, 0x0800, true);
-        lv.setUint16(8, 0, true);
-        lv.setUint16(10, dosTime, true);
-        lv.setUint16(12, dosDate, true);
-        lv.setUint32(14, crc, true);
-        lv.setUint32(18, size, true);
-        lv.setUint32(22, size, true);
-        lv.setUint16(26, nameBytes.length, true);
-        lv.setUint16(28, 0, true);
-        new Uint8Array(localHeader, 30).set(nameBytes);
-
-        localChunks.push(new Uint8Array(localHeader), dataBytes);
-
-        const centralHeader = new ArrayBuffer(46 + nameBytes.length);
-        const cv = new DataView(centralHeader);
-        cv.setUint32(0, 0x02014B50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, 0, true);
-        cv.setUint16(12, dosTime, true);
-        cv.setUint16(14, dosDate, true);
-        cv.setUint32(16, crc, true);
-        cv.setUint32(20, size, true);
-        cv.setUint32(24, size, true);
-        cv.setUint16(28, nameBytes.length, true);
-        cv.setUint16(30, 0, true);
-        cv.setUint16(32, 0, true);
-        cv.setUint16(34, 0, true);
-        cv.setUint16(36, 0, true);
-        cv.setUint32(38, 0, true);
-        cv.setUint32(42, offset, true);
-        new Uint8Array(centralHeader, 46).set(nameBytes);
-
-        centralChunks.push(new Uint8Array(centralHeader));
-        offset += localHeader.byteLength + dataBytes.byteLength;
-      }
-
-      const centralDirOffset = offset;
-      let centralDirSize = 0;
-      for (const c of centralChunks) {
-        centralDirSize += c.byteLength;
-      }
-
-      const eocd = new ArrayBuffer(22);
-      const ev = new DataView(eocd);
-      ev.setUint32(0, 0x06054B50, true);
-      ev.setUint16(4, 0, true);
-      ev.setUint16(6, 0, true);
-      ev.setUint16(8, fileEntries.length, true);
-      ev.setUint16(10, fileEntries.length, true);
-      ev.setUint32(12, centralDirSize, true);
-      ev.setUint32(16, centralDirOffset, true);
-      ev.setUint16(20, 0, true);
-
-      return new Blob([...localChunks, ...centralChunks, new Uint8Array(eocd)], {
-        type: "application/zip"
-      });
-    }
-
-    // --------------------------------------------------------------------------
-    // 4. Presets, Tier Sizing Buttons, and UI Toggles
-    // --------------------------------------------------------------------------
-    function loadPreset(name) {
-      if (name === "m365") {
-        document.getElementById("cfg-service-id").value = "m365-core-routing";
-        document.getElementById("cfg-environment").value = "production";
-        document.getElementById("cfg-max-impact").value = "250000.0000";
-        document.getElementById("cfg-allowed-actions").value = "canary_deploy, rollback_config";
-        document.getElementById("cfg-min-biii").value = "0.8000";
-        document.getElementById("cfg-max-ttl").value = "300";
-        document.getElementById("cfg-bg-max-ttl").value = "900";
-        document.getElementById("cfg-block-friday").checked = true;
-        setEnforcementMode("ENFORCE");
-
-        // Showcase Friday routing cascade halted cleanly
-        document.getElementById("sim-blast").value = "310000";
-        document.getElementById("sig-telemetry").value = "0.9600";
-        document.getElementById("sig-dependency").value = "0.7400";
-        document.getElementById("sig-capacity").value = "0.7900";
-        document.getElementById("sig-drift").value = "0.9900";
-        document.getElementById("sim-biii").value = "0.7400";
-        document.getElementById("sim-age").value = "90";
-        document.getElementById("sim-is-freeze").checked = true;
-        document.getElementById("sim-bg-present").checked = false;
-        toggleBreakGlassFields();
-        showToast("Loaded Preset: M365 Routing Guard (EX1550543)");
-      } else if (name === "zeroday") {
-        document.getElementById("cfg-service-id").value = "exchange-edge-gateway";
-        document.getElementById("cfg-environment").value = "production";
-        document.getElementById("cfg-max-impact").value = "150000.0000";
-        document.getElementById("cfg-allowed-actions").value = "deploy_patch, isolate_node, rollback_config";
-        document.getElementById("cfg-min-biii").value = "0.8500";
-        document.getElementById("cfg-max-ttl").value = "180";
-        document.getElementById("cfg-bg-max-ttl").value = "900";
-        document.getElementById("cfg-block-friday").checked = false;
-        setEnforcementMode("ENFORCE");
-
-        // Showcase surgical zero-day patch execution within bounds
-        document.getElementById("sim-blast").value = "25000";
-        document.getElementById("sig-telemetry").value = "0.9800";
-        document.getElementById("sig-dependency").value = "0.9200";
-        document.getElementById("sig-capacity").value = "0.9500";
-        document.getElementById("sig-drift").value = "1.0000";
-        document.getElementById("sim-biii").value = "0.9200";
-        document.getElementById("sim-age").value = "60";
-        document.getElementById("sim-is-freeze").checked = true;
-        document.getElementById("sim-bg-present").checked = false;
-        toggleBreakGlassFields();
-        showToast("Loaded Preset: Zero-Day Containment (CVE-2026-124194)");
-      } else if (name === "erp") {
-        document.getElementById("cfg-service-id").value = "core-erp-payment-rail";
-        document.getElementById("cfg-environment").value = "production";
-        document.getElementById("cfg-max-impact").value = "500000.0000";
-        document.getElementById("cfg-allowed-actions").value = "canary_deploy, rollback_config";
-        document.getElementById("cfg-min-biii").value = "0.9500";
-        document.getElementById("cfg-max-ttl").value = "120";
-        document.getElementById("cfg-bg-max-ttl").value = "900";
-        document.getElementById("cfg-block-friday").checked = true;
-        setEnforcementMode("ENFORCE");
-
-        document.getElementById("sim-blast").value = "40000";
-        document.getElementById("sig-telemetry").value = "0.9900";
-        document.getElementById("sig-dependency").value = "0.9700";
-        document.getElementById("sig-capacity").value = "0.9600";
-        document.getElementById("sig-drift").value = "1.0000";
-        document.getElementById("sim-biii").value = "0.9600";
-        document.getElementById("sim-age").value = "30";
-        document.getElementById("sim-is-freeze").checked = false;
-        document.getElementById("sim-bg-present").checked = false;
-        toggleBreakGlassFields();
-        showToast("Loaded Preset: Core ERP / Payment Rail");
-      } else if (name === "web") {
-        document.getElementById("cfg-service-id").value = "customer-web-storefront";
-        document.getElementById("cfg-environment").value = "production";
-        document.getElementById("cfg-max-impact").value = "50000.0000";
-        document.getElementById("cfg-allowed-actions").value = "route_shift, canary_deploy, rollback_config";
-        document.getElementById("cfg-min-biii").value = "0.8500";
-        document.getElementById("cfg-max-ttl").value = "900";
-        document.getElementById("cfg-bg-max-ttl").value = "900";
-        document.getElementById("cfg-block-friday").checked = true;
-        setEnforcementMode("SHADOW");
-
-        document.getElementById("sim-blast").value = "15000";
-        document.getElementById("sig-telemetry").value = "0.9500";
-        document.getElementById("sig-dependency").value = "0.9100";
-        document.getElementById("sig-capacity").value = "0.9000";
-        document.getElementById("sig-drift").value = "0.9800";
-        document.getElementById("sim-biii").value = "0.9000";
-        document.getElementById("sim-age").value = "180";
-        document.getElementById("sim-is-freeze").checked = false;
-        document.getElementById("sim-bg-present").checked = false;
-        toggleBreakGlassFields();
-        showToast("Loaded Preset: Standard Web Service (Tier 2)");
-      }
-      onConfigChange();
-    }
-
-    function applySizingTier(tier) {
-      if (tier === "tier1") {
-        document.getElementById("cfg-max-impact").value = "250000.0000";
-        document.getElementById("cfg-min-biii").value = "0.8000";
-        document.getElementById("cfg-allowed-actions").value = "canary_deploy, rollback_config";
-        document.getElementById("cfg-max-ttl").value = "300";
-        document.getElementById("cfg-block-friday").checked = true;
-        showToast("Applied Tier 1 Critical Core Sizing");
-      } else if (tier === "tier2") {
-        document.getElementById("cfg-max-impact").value = "50000.0000";
-        document.getElementById("cfg-min-biii").value = "0.8500";
-        document.getElementById("cfg-allowed-actions").value = "route_shift, canary_deploy, rollback_config";
-        document.getElementById("cfg-max-ttl").value = "900";
-        document.getElementById("cfg-block-friday").checked = true;
-        showToast("Applied Tier 2 Customer Facing Sizing");
-      } else if (tier === "tier3") {
-        document.getElementById("cfg-max-impact").value = "5000.0000";
-        document.getElementById("cfg-min-biii").value = "0.8000";
-        document.getElementById("cfg-allowed-actions").value = "route_shift, canary_deploy, rollback_config, scale_out";
-        document.getElementById("cfg-max-ttl").value = "1800";
-        document.getElementById("cfg-block-friday").checked = false;
-        showToast("Applied Tier 3 Internal Ops Sizing");
-      }
-      onConfigChange();
-    }
-
-    function setEnforcementMode(mode) {
-      enforcementMode = mode;
-      const btnShadow = document.getElementById("btn-mode-shadow");
-      const btnEnforce = document.getElementById("btn-mode-enforce");
-      const modeBadge = document.getElementById("mode-badge");
-      const modeHint = document.getElementById("mode-hint");
-
-      modeBadge.textContent = mode;
-
-      if (mode === "SHADOW") {
-        btnShadow.className = "mode-btn active-shadow";
-        btnEnforce.className = "mode-btn";
-        modeHint.innerHTML = '<strong>SHADOW Mode:</strong> Audit Only &mdash; logs virtual halts (<code>would_halt: true</code>) in CDR without blocking execution.';
-      } else {
-        btnShadow.className = "mode-btn";
-        btnEnforce.className = "mode-btn active-enforce";
-        modeHint.innerHTML = '<strong>ENFORCE Mode:</strong> Production Hard Halt &mdash; HTTP 403 block on any invariant breach unless a valid Break-Glass emergency token is presented.';
-      }
-      onConfigChange();
-    }
-
-    function setBiiiCalcMode(mode) {
-      biiiCalcMode = mode;
-      const btnSignals = document.getElementById("btn-biii-signals");
-      const btnDirect = document.getElementById("btn-biii-direct");
-      const signalsBox = document.getElementById("biii-signals-container");
-      const directBox = document.getElementById("biii-direct-container");
-
-      if (mode === "signals") {
-        btnSignals.classList.add("active");
-        btnDirect.classList.remove("active");
-        signalsBox.style.display = "block";
-        directBox.style.display = "none";
-      } else {
-        btnSignals.classList.remove("active");
-        btnDirect.classList.add("active");
-        signalsBox.style.display = "none";
-        directBox.style.display = "block";
-      }
-      runSimulator();
-    }
-
-    function toggleBreakGlassFields() {
-      const checked = document.getElementById("sim-bg-present").checked;
-      document.getElementById("sim-bg-fields").style.display = checked ? "block" : "none";
-      runSimulator();
-    }
-
-    // --------------------------------------------------------------------------
-    // 5. Poka-Yoke Input Validation & State Extraction
-    // --------------------------------------------------------------------------
-    function setFieldValidity(inputId, errorId, valid) {
-      const inputEl = document.getElementById(inputId);
-      const errEl = document.getElementById(errorId);
-      if (valid) {
-        inputEl.classList.remove("input-invalid");
-        errEl.classList.remove("visible");
-      } else {
-        inputEl.classList.add("input-invalid");
-        errEl.classList.add("visible");
-      }
-    }
-
-    function readAndValidateConfig() {
-      const serviceId = document.getElementById("cfg-service-id").value.trim();
-      const environment = document.getElementById("cfg-environment").value;
-      const maxImpactStr = document.getElementById("cfg-max-impact").value.trim();
-      const actionsRaw = document.getElementById("cfg-allowed-actions").value;
-      const minBiiiStr = document.getElementById("cfg-min-biii").value.trim();
-      const maxTtlRaw = document.getElementById("cfg-max-ttl").value.trim();
-      const bgMaxTtlRaw = document.getElementById("cfg-bg-max-ttl").value.trim();
-      const blockFriday = document.getElementById("cfg-block-friday").checked;
-
-      const validServiceId = /^[a-zA-Z0-9_-]{2,64}$/.test(serviceId);
-      setFieldValidity("cfg-service-id", "err-service-id", validServiceId);
-
-      const validMaxImpact = FP4_GENERAL_REGEX.test(maxImpactStr);
-      setFieldValidity("cfg-max-impact", "err-max-impact", validMaxImpact);
-      const maxImpactScaled = validMaxImpact ? parseFp4ToBigInt(maxImpactStr) : 0n;
-      document.getElementById("scaled-impact-hint").textContent = validMaxImpact
-        ? `= ${maxImpactScaled.toString()} int`
-        : "INVALID FP4";
-
-      const actionsList = actionsRaw
-        .split(",")
-        .map(s => s.trim())
-        .filter(s => /^[a-zA-Z0-9_-]+$/.test(s));
-      const uniqueActions = Array.from(new Set(actionsList));
-      const validActions = uniqueActions.length > 0;
-      setFieldValidity("cfg-allowed-actions", "err-allowed-actions", validActions);
-
-      const validMinBiii = FP4_BIII_REGEX.test(minBiiiStr);
-      setFieldValidity("cfg-min-biii", "err-min-biii", validMinBiii);
-      const minBiiiScaled = validMinBiii ? parseFp4ToBigInt(minBiiiStr) : 0n;
-      document.getElementById("scaled-biii-hint").textContent = validMinBiii
-        ? `= ${minBiiiScaled.toString()} int`
-        : "INVALID FP4";
-
-      const maxTtl = Number(maxTtlRaw);
-      const validMaxTtl = Number.isInteger(maxTtl) && maxTtl >= 1 && maxTtl <= 86400;
-      setFieldValidity("cfg-max-ttl", "err-max-ttl", validMaxTtl);
-
-      const bgMaxTtl = Number(bgMaxTtlRaw);
-      const validBgMaxTtl = Number.isInteger(bgMaxTtl) && bgMaxTtl >= 60 && bgMaxTtl <= 900;
-      setFieldValidity("cfg-bg-max-ttl", "err-bg-max-ttl", validBgMaxTtl);
-
-      const allValid = validServiceId && validMaxImpact && validActions && validMinBiii && validMaxTtl && validBgMaxTtl;
-      isConfigValid = allValid;
-
-      const pokaBanner = document.getElementById("poka-banner");
-      const downloadBtn = document.getElementById("btn-download-zip");
-      const downloadSnBtn = document.getElementById("btn-download-sn-zip");
-      if (allValid) {
-        pokaBanner.classList.remove("visible");
-        downloadBtn.disabled = false;
-        if (downloadSnBtn) downloadSnBtn.disabled = false;
-      } else {
-        pokaBanner.classList.add("visible");
-        downloadBtn.disabled = true;
-        if (downloadSnBtn) downloadSnBtn.disabled = true;
-      }
-
-      return {
-        allValid,
-        serviceId,
-        environment,
-        maxImpactStr,
-        maxImpactScaled,
-        allowedActions: uniqueActions,
-        minBiiiStr,
-        minBiiiScaled,
-        maxTtl,
-        bgMaxTtl,
-        blockFriday,
-        enforcementMode
-      };
-    }
-
-    // --------------------------------------------------------------------------
-    // 6. Deterministic Artifact Compilation (JCS Anchor, Rego, Tests, Py, Guide)
-    // --------------------------------------------------------------------------
-    async function compileArtifacts(cfg) {
-      if (!cfg.allValid) return;
-
-      // 1. RFC 8785 (JCS) Canonical Anchor Object
-      const anchorCore = {
-        schema_version: "BIGF-2.4",
-        service_id: cfg.serviceId,
-        environment: cfg.environment,
-        enforcement_mode: cfg.enforcementMode,
-        b_axis: {
-          max_exposure_eur_hr_fp4: cfg.maxImpactStr,
-          allowed_actions: [...cfg.allowedActions].sort()
-        },
-        s_axis: {
-          min_biii_fp4: cfg.minBiiiStr
-        },
-        t_axis: {
-          max_ttl_seconds: cfg.maxTtl,
-          break_glass_max_ttl_seconds: cfg.bgMaxTtl,
-          block_friday_weekend_freeze: cfg.blockFriday
-        }
-      };
-
-      const canonicalCoreStr = canonicalizeJCS(anchorCore);
-      const sha256 = await computeSha256Hex(canonicalCoreStr);
-      currentAnchorSha256 = sha256;
-
-      const anchorWithDigest = {
-        ...anchorCore,
-        anchor_sha256: sha256
-      };
-
-      artifacts["bia_anchor.json"] = JSON.stringify(anchorWithDigest, null, 2);
-
-      // 2. OPA Rego v1 Gate Policy (Pure Integer parse_fp4 + Break-Glass Override)
-      const regoActionsSet = cfg.allowedActions.map(a => `"${a}"`).join(", ");
-      artifacts["bigf_gate.rego"] = `# ==============================================================================
-# BIGF v2.4 Deterministic Runtime Authority Gate (OPA / Rego v1)
-# Service: ${cfg.serviceId} (${cfg.environment})
-# Canonical Anchor SHA-256 (RFC 8785 JCS): ${sha256}
-# Arithmetic Model: Pure Integer 10^-4 Fixed-Point (Zero IEEE-754 Float Parsing)
-# ==============================================================================
-package bigf.gate
-
-import rego.v1
-
-# Compiled BIA Anchor Specification
-anchor := {
-    "service_id": "${cfg.serviceId}",
-    "environment": "${cfg.environment}",
-    "enforcement_mode": "${cfg.enforcementMode}",
-    "anchor_sha256": "${sha256}",
-    "b_axis": {
-        "max_exposure_eur_hr_fp4": "${cfg.maxImpactStr}",
-        "allowed_actions": {${regoActionsSet}}
-    },
-    "s_axis": {
-        "min_biii_fp4": "${cfg.minBiiiStr}"
-    },
-    "t_axis": {
-        "max_ttl_seconds": ${cfg.maxTtl},
-        "break_glass_max_ttl_seconds": ${cfg.bgMaxTtl},
-        "block_friday_weekend_freeze": ${cfg.blockFriday}
-    }
-}
-
-# Default fail-closed posture
-default allow := false
-
-# ------------------------------------------------------------------------------
-# Pure Integer Fixed-Point Parser (10^-4 Scale)
-# Validates exact 4-decimal format '^\\d+\\.\\d{4}$', splits on '.', concatenates
-# integer + fractional digits, and calls to_number() ONLY on pure integer digits.
-# ------------------------------------------------------------------------------
-parse_fp4(s) := val if {
-    regex.match("^\\\\d+\\\\.\\\\d{4}$", s)
-    parts := split(s, ".")
-    digits := concat("", [parts[0], parts[1]])
-    val := to_number(digits)
-}
-
-# ------------------------------------------------------------------------------
-# Invariant Breach Rules: Authority = f(B, S, T)
-# ------------------------------------------------------------------------------
-
-# 0. Cryptographic Anchor Digest Integrity
-breaches contains "ANCHOR_DIGEST_MISMATCH" if {
-    input.anchor_sha256 != anchor.anchor_sha256
-}
-
-# 1. B-Axis: Action Allowlist
-breaches contains "B_AXIS_ACTION_FORBIDDEN" if {
-    not input.action in anchor.b_axis.allowed_actions
-}
-
-# 2. B-Axis: Financial Exposure Ceiling
-breaches contains "B_AXIS_EXPOSURE_MALFORMED" if {
-    not parse_fp4(input.estimated_exposure_eur_hr_fp4)
-}
-
-breaches contains "B_AXIS_EXPOSURE_EXCEEDED" if {
-    live_exposure := parse_fp4(input.estimated_exposure_eur_hr_fp4)
-    ceiling := parse_fp4(anchor.b_axis.max_exposure_eur_hr_fp4)
-    live_exposure > ceiling
-}
-
-# 3. S-Axis: Live Telemetry Integrity Index (BIII)
-breaches contains "S_AXIS_BIII_MALFORMED" if {
-    not parse_fp4(input.telemetry.biii_fp4)
-}
-
-breaches contains "S_AXIS_BIII_BELOW_THRESHOLD" if {
-    live_biii := parse_fp4(input.telemetry.biii_fp4)
-    threshold := parse_fp4(anchor.s_axis.min_biii_fp4)
-    live_biii < threshold
-}
-
-# 4. T-Axis: Standard Authorization TTL Expiration
-breaches contains "T_AXIS_TTL_EXPIRED" if {
-    input.token_age_seconds > anchor.t_axis.max_ttl_seconds
-}
-
-# 5. T-Axis: Friday Afternoon / Weekend Change Freeze
-breaches contains "T_AXIS_FREEZE_WINDOW_ACTIVE" if {
-    anchor.t_axis.block_friday_weekend_freeze == true
-    input.is_freeze_window == true
-}
-
-# ------------------------------------------------------------------------------
-# Break-Glass Emergency Override Verification
-# Strict invariants: active == true, bound to exact input.change_id, within
-# break_glass_max_ttl_seconds (<= 900s), and attributed to a named commander.
-# ------------------------------------------------------------------------------
-break_glass_requested if {
-    input.break_glass.active == true
-}
-
-break_glass_valid if {
-    break_glass_requested
-    input.break_glass.change_id == input.change_id
-    input.break_glass.age_seconds >= 0
-    input.break_glass.age_seconds <= anchor.t_axis.break_glass_max_ttl_seconds
-    count(trim_space(input.break_glass.commander_id)) > 0
-}
-
-effective_breaches contains code if {
-    some code in breaches
-}
-
-effective_breaches contains "BREAK_GLASS_EXPIRED_OR_UNBOUND" if {
-    break_glass_requested
-    not break_glass_valid
-}
-
-# ------------------------------------------------------------------------------
-# Decision Evaluation (ALLOW / OVERRIDE_ACTIVE / SHADOW_WOULD_HALT / HARD HALT)
-# ------------------------------------------------------------------------------
-would_halt := count(effective_breaches) > 0
-
-allow if {
-    not would_halt
-}
-
-allow if {
-    break_glass_valid
-    input.anchor_sha256 == anchor.anchor_sha256
-}
-
-allow if {
-    anchor.enforcement_mode == "SHADOW"
-}
-
-http_status := 200 if {
-    allow
-} else := 403
-
-verdict := "200 OVERRIDE_ACTIVE (BREAK-GLASS CDR LOGGED)" if {
-    break_glass_valid
-    input.anchor_sha256 == anchor.anchor_sha256
-    would_halt
-} else := "200 ALLOW" if {
-    not would_halt
-} else := "200 SHADOW_WOULD_HALT (AUDIT LOGGED)" if {
-    anchor.enforcement_mode == "SHADOW"
-    would_halt
-} else := "403 HARD HALT"
-
-# Canonical Decision Record (CDR)
-cdr := {
-    "schema": "BIGF-CDR-2.4",
-    "service_id": anchor.service_id,
-    "change_id": input.change_id,
-    "anchor_sha256": anchor.anchor_sha256,
-    "enforcement_mode": anchor.enforcement_mode,
-    "verdict": verdict,
-    "http_status": http_status,
-    "allow": allow,
-    "would_halt": would_halt,
-    "override_active": break_glass_valid,
-    "commander_id": object.get(input, ["break_glass", "commander_id"], null),
-    "violated_invariants": effective_breaches
-}
-`;
-
-      // 3. OPA Unit Test Suite (7 Comprehensive Boundary & Break-Glass Tests)
-      const primaryAction = cfg.allowedActions[0];
-      const safeBlastInt = cfg.maxImpactScaled > 10000n ? cfg.maxImpactScaled / 4n : 0n;
-      const safeBlastStr = scaledIntToFp4String(safeBlastInt);
-      const breachBlastStr = scaledIntToFp4String(cfg.maxImpactScaled + 100000n);
-
-      const safeBiiiInt = cfg.minBiiiScaled + 500n <= 10000n ? cfg.minBiiiScaled + 500n : 10000n;
-      const safeBiiiStr = scaledIntToFp4String(safeBiiiInt);
-      const breachBiiiInt = cfg.minBiiiScaled >= 500n ? cfg.minBiiiScaled - 500n : 0n;
-      const breachBiiiStr = scaledIntToFp4String(breachBiiiInt);
-
-      const safeAge = Math.max(1, Math.floor(cfg.maxTtl / 2));
-      const expiredBgAge = cfg.bgMaxTtl + 60;
-
-      const freezeTest = cfg.blockFriday
-        ? `# Test 4: Friday afternoon / weekend freeze window must trigger T_AXIS_FREEZE_WINDOW_ACTIVE
-test_friday_freeze_halt if {
-    freeze_req := object.union(valid_input, {"is_freeze_window": true})
-    res := gate.cdr with input as freeze_req
-    res.would_halt == true
-    "T_AXIS_FREEZE_WINDOW_ACTIVE" in res.violated_invariants
-}`
-        : `# Test 4: When block_friday_weekend_freeze is false, freeze flag does not halt
-test_friday_freeze_disabled_allow if {
-    freeze_req := object.union(valid_input, {"is_freeze_window": true})
-    res := gate.cdr with input as freeze_req
-    res.would_halt == false
-}`;
-
-      artifacts["bigf_gate_test.rego"] = `# ==============================================================================
-# BIGF v2.4 OPA Unit Test Suite (7 Deterministic Boundary & Break-Glass Tests)
-# Run with: opa test . -v
-# Service: ${cfg.serviceId} | Anchor SHA-256: ${sha256}
-# ==============================================================================
-package bigf.gate_test
-
-import data.bigf.gate
-import rego.v1
-
-valid_input := {
-    "anchor_sha256": "${sha256}",
-    "change_id": "CHG-2026-1113-01",
-    "action": "${primaryAction}",
-    "estimated_exposure_eur_hr_fp4": "${safeBlastStr}",
-    "telemetry": {
-        "biii_fp4": "${safeBiiiStr}"
-    },
-    "token_age_seconds": ${safeAge},
-    "is_freeze_window": false,
-    "break_glass": {
-        "active": false,
-        "change_id": "",
-        "commander_id": "",
-        "age_seconds": 0
-    }
-}
-
-# Test 1: Valid request inside all B, S, T invariants returns 200 ALLOW
-test_valid_allow if {
-    res := gate.cdr with input as valid_input
-    res.allow == true
-    res.would_halt == false
-    res.http_status == 200
-    res.verdict == "200 ALLOW"
-}
-
-# Test 2: S-Axis BIII below threshold triggers S_AXIS_BIII_BELOW_THRESHOLD
-test_biii_below_threshold_halt if {
-    degraded := object.union(valid_input, {"telemetry": {"biii_fp4": "${breachBiiiStr}"}})
-    res := gate.cdr with input as degraded
-    res.would_halt == true
-    "S_AXIS_BIII_BELOW_THRESHOLD" in res.violated_invariants
-}
-
-# Test 3: B-Axis exposure above ceiling triggers B_AXIS_EXPOSURE_EXCEEDED
-test_exposure_exceeded_halt if {
-    high_blast := object.union(valid_input, {"estimated_exposure_eur_hr_fp4": "${breachBlastStr}"})
-    res := gate.cdr with input as high_blast
-    res.would_halt == true
-    "B_AXIS_EXPOSURE_EXCEEDED" in res.violated_invariants
-}
-
-${freezeTest}
-
-# Test 5: Valid Break-Glass override during degraded BIII yields 200 OVERRIDE_ACTIVE
-test_valid_break_glass_override if {
-    emergency_req := object.union(valid_input, {
-        "telemetry": {"biii_fp4": "${breachBiiiStr}"},
-        "break_glass": {
-            "active": true,
-            "change_id": "CHG-2026-1113-01",
-            "commander_id": "incident-cmdr-01",
-            "age_seconds": 120
-        }
-    })
-    res := gate.cdr with input as emergency_req
-    res.allow == true
-    res.override_active == true
-    res.http_status == 200
-    res.verdict == "200 OVERRIDE_ACTIVE (BREAK-GLASS CDR LOGGED)"
-}
-
-# Test 6: Expired Break-Glass token fails closed to 403 HARD HALT (in ENFORCE mode)
-test_expired_break_glass_fails_closed if {
-    expired_bg := object.union(valid_input, {
-        "telemetry": {"biii_fp4": "${breachBiiiStr}"},
-        "break_glass": {
-            "active": true,
-            "change_id": "CHG-2026-1113-01",
-            "commander_id": "incident-cmdr-01",
-            "age_seconds": ${expiredBgAge}
-        }
-    })
-    res := gate.cdr with input as expired_bg
-    res.would_halt == true
-    res.override_active == false
-    "BREAK_GLASS_EXPIRED_OR_UNBOUND" in res.violated_invariants
-}
-
-# Test 7: SHADOW mode logs virtual halt while allowing traffic
-test_shadow_mode_audit_behavior if {
-    degraded := object.union(valid_input, {"telemetry": {"biii_fp4": "${breachBiiiStr}"}})
-    res := gate.cdr with input as degraded with gate.anchor.enforcement_mode as "SHADOW"
-    res.allow == true
-    res.would_halt == true
-    res.http_status == 200
-    res.verdict == "200 SHADOW_WOULD_HALT (AUDIT LOGGED)"
-}
-`;
-
-      // 4. Zero-Dependency Python 3 BIII Telemetry Collector
-      artifacts["collect_biii.py"] = `#!/usr/bin/env python3
-"""
-BIGF v2.4 Zero-Dependency Telemetry Collector & OPA Gate Evaluator
-Service: ${cfg.serviceId} (${cfg.environment})
-Canonical Anchor SHA-256: ${sha256}
-
-Gathers S_telemetry, S_dependency, S_capacity, and S_drift, computes exact integer
-min() BIII in 10^-4 fixed-point format, and invokes 'opa eval' on bigf_gate.rego.
-Exit code 0 = 200 ALLOW / OVERRIDE_ACTIVE | Exit code 1 = 403 HARD HALT
-"""
-
-from __future__ import annotations
-
-import datetime
-import json
-import os
-import subprocess
-import sys
-from typing import Dict, Tuple
-
-ANCHOR_SHA256 = "${sha256}"
-DEFAULT_ACTION = "${primaryAction}"
-DEFAULT_EXPOSURE_FP4 = "${safeBlastStr}"
-SCALE = 10_000  # 10^-4 fixed-point precision (1.0000 == 10000)
-
-
-def to_scaled_int(ratio: float) -> int:
-    """Convert a [0.0, 1.0] sensor ratio once at ingestion into an exact [0, 10000] int."""
-    clamped = max(0.0, min(1.0, float(ratio)))
-    return int(round(clamped * SCALE))
-
-
-def format_fp4(scaled_val: int) -> str:
-    """Format a non-negative 10^-4 integer into exact 'D.DDDD' string."""
-    n = max(0, int(scaled_val))
-    return f"{n // SCALE}.{n % SCALE:04d}"
-
-
-# ------------------------------------------------------------------------------
-# Telemetry Signal Collectors (Wire to Prometheus, Cloud Health, K8s, ArgoCD)
-# ------------------------------------------------------------------------------
-def collect_s_telemetry() -> int:
-    """Prometheus / Azure Monitor / Datadog heartbeat (<30s) & target coverage."""
-    env_val = os.getenv("BIGF_S_TELEMETRY")
-    if env_val is not None:
-        return to_scaled_int(float(env_val))
-    return 9800  # 0.9800 nominal
-
-
-def collect_s_dependency() -> int:
-    """Upstream auth/routing health probes: 1.0000 - upstream_5xx_error_rate."""
-    env_val = os.getenv("BIGF_S_DEPENDENCY")
-    if env_val is not None:
-        return to_scaled_int(float(env_val))
-    return 9500  # 0.9500 nominal
-
-
-def collect_s_capacity() -> int:
-    """K8s / Envoy / Load Balancer headroom: 1.0000 - max(cpu, queue, burn_rate)."""
-    env_val = os.getenv("BIGF_S_CAPACITY")
-    if env_val is not None:
-        return to_scaled_int(float(env_val))
-    return 9600  # 0.9600 nominal
-
-
-def collect_s_drift() -> int:
-    """ArgoCD / Flux / Terraform GitOps state hash match (10000 == clean)."""
-    env_val = os.getenv("BIGF_S_DRIFT")
-    if env_val is not None:
-        return to_scaled_int(float(env_val))
-    return 10000  # 1.0000 nominal
-
-
-def compute_biii_fp4() -> Tuple[str, str, Dict[str, str]]:
-    """Weakest-link pure integer minimum: BIII = min(S_telemetry, S_dependency, S_capacity, S_drift)."""
-    raw_signals = {
-        "S_telemetry": collect_s_telemetry(),
-        "S_dependency": collect_s_dependency(),
-        "S_capacity": collect_s_capacity(),
-        "S_drift": collect_s_drift(),
-    }
-    bottleneck = min(raw_signals, key=lambda k: raw_signals[k])
-    biii_int = raw_signals[bottleneck]
-    formatted_signals = {k: format_fp4(v) for k, v in raw_signals.items()}
-    return format_fp4(biii_int), bottleneck, formatted_signals
-
-
-def is_friday_weekend_freeze(now_utc: datetime.datetime) -> bool:
-    """True on Friday >= 12:00 UTC or any time Saturday/Sunday."""
-    if os.getenv("BIGF_FORCE_FREEZE") is not None:
-        return os.getenv("BIGF_FORCE_FREEZE", "false").lower() == "true"
-    wd = now_utc.weekday()  # Mon=0 .. Fri=4, Sat=5, Sun=6
-    return (wd == 4 and now_utc.hour >= 12) or (wd in (5, 6))
-
-
-def build_gate_input() -> dict:
-    biii_fp4, bottleneck, signals_fp4 = compute_biii_fp4()
-    now_utc = datetime.datetime.now(datetime.timezone.utc)
-    change_id = os.getenv("BIGF_CHANGE_ID", "CHG-2026-1113-01")
-
-    bg_active = os.getenv("BIGF_BG_ACTIVE", "false").lower() == "true"
-    return {
-        "anchor_sha256": ANCHOR_SHA256,
-        "change_id": change_id,
-        "action": os.getenv("BIGF_ACTION", DEFAULT_ACTION),
-        "estimated_exposure_eur_hr_fp4": os.getenv("BIGF_EXPOSURE_FP4", DEFAULT_EXPOSURE_FP4),
-        "telemetry": {
-            "biii_fp4": biii_fp4,
-            "bottleneck_signal": bottleneck,
-            "signals_fp4": signals_fp4,
-        },
-        "token_age_seconds": int(os.getenv("BIGF_TOKEN_AGE_SEC", "45")),
-        "is_freeze_window": is_friday_weekend_freeze(now_utc),
-        "break_glass": {
-            "active": bg_active,
-            "change_id": os.getenv("BIGF_BG_CHANGE_ID", change_id if bg_active else ""),
-            "commander_id": os.getenv("BIGF_BG_COMMANDER", ""),
-            "age_seconds": int(os.getenv("BIGF_BG_AGE_SEC", "0")),
-        },
-    }
-
-
-def main() -> int:
-    gate_input = build_gate_input()
-    try:
-        proc = subprocess.run(
-            ["opa", "eval", "--format", "raw", "--data", "bigf_gate.rego", "--stdin-input", "data.bigf.gate.cdr"],
-            input=json.dumps(gate_input).encode("utf-8"),
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            check=True,
-        )
-        cdr = json.loads(proc.stdout.decode("utf-8"))
-    except (FileNotFoundError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
-        print(json.dumps({
-            "schema": "BIGF-CDR-2.4",
-            "verdict": "403 HARD HALT (FAIL-CLOSED EVALUATOR ERROR)",
-            "http_status": 403,
-            "allow": False,
-            "error": str(exc),
-        }, indent=2))
-        return 1
-
-    print(json.dumps(cdr, indent=2))
-    return 0 if cdr.get("allow") is True else 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-`;
-
-      // 5. Complete Deployment & Quick Sizing Guide
-      artifacts["DEPLOY_GUIDE.md"] = `# BIGF v2.4 Deployment & Quick Sizing Guide
-
-- **Service ID:** \`${cfg.serviceId}\` (\`${cfg.environment}\`)
-- **Canonical Anchor SHA-256 (RFC 8785 JCS):** \`${sha256}\`
-- **Compiled Enforcement Mode:** \`${cfg.enforcementMode}\`
-- **Precision Model:** Pure Integer \`10^-4\` Fixed-Point Scaling (\`parse_fp4\`)
-
----
-
-## 1. Quick Sizing Reference (B, S, T & Break-Glass)
-
-### B-Axis: Business Impact Exposure Ceiling (EUR/hr)
-\`Exposure Ceiling = Lost Revenue + SLA Penalties + Incident Recovery Cost (150–250 EUR/hr per engineer)\`
-
-| Criticality Tier | Example Systems | Ceiling (EUR/hr) | Min BIII | Recommended Actions |
-| :--- | :--- | :--- | :--- | :--- |
-| **Tier 1: Critical Core** | Payments, Auth, Core Routing | \`250000.0000\` | \`0.8000\` / \`0.9500\` | \`canary_deploy, rollback_config\` |
-| **Tier 2: Customer Facing** | E-Commerce, Portals, Booking | \`50000.0000\` | \`0.8500\` | \`route_shift, canary_deploy, rollback_config\` |
-| **Tier 3: Internal Ops** | Reporting, Internal Tools, QA | \`5000.0000\` | \`0.8000\` | \`route_shift, canary_deploy, rollback_config, scale_out\` |
-
-### S-Axis: Minimum BIII Threshold & 4-Signal Telemetry
-\`BIII = min(S_telemetry, S_dependency, S_capacity, S_drift)\`
-- \`0.8000\` (**Canonical Baseline**): Standard production floor; halts cascades before node collapse.
-- \`0.8500\` (**Balanced High Integrity**): Recommended for customer-facing web services.
-- \`0.9500\` (**Zero-Tolerance Critical Core**): Max 5% error/saturation margin for payment rails & identity.
-
-### T-Axis & Break-Glass Emergency Protocol
-- **Standard TTL:** \`60–300s\` for autonomous bots; \`900–1800s\` for CI/CD pipelines.
-- **Break-Glass Override:** Never disable the gate globally. Issue a commander-attributed emergency token (\`max <= 900s\` / 15m) bound to a single \`change_id\`. Logs \`200 OVERRIDE_ACTIVE (BREAK-GLASS CDR LOGGED)\` and auto-reverts to \`ENFORCE\` on expiry.
-
----
-
-## 2. Local Verification CLI Commands
-
-Run all 7 OPA invariant & Break-Glass unit tests:
-
-\`\`\`bash
-opa test . -v
-\`\`\`
-
-Run the end-to-end telemetry collector + OPA gate evaluation:
-
-\`\`\`bash
-# 1. Nominal run (exits 0 -> 200 ALLOW)
-python3 collect_biii.py
-
-# 2. Simulate upstream degradation below ${cfg.minBiiiStr} (exits 1 -> 403 HARD HALT)
-BIGF_S_DEPENDENCY=0.7200 python3 collect_biii.py
-
-# 3. Simulate time-bounded Break-Glass emergency override (exits 0 -> 200 OVERRIDE_ACTIVE)
-BIGF_S_DEPENDENCY=0.7200 \\
-BIGF_BG_ACTIVE=true \\
-BIGF_BG_COMMANDER=incident-cmdr-01 \\
-BIGF_BG_AGE_SEC=120 \\
-python3 collect_biii.py
-\`\`\`
-
----
-
-## 3. Three-Stage Production Rollout (\`SHADOW\` -> \`ENFORCE\`)
-
-1. **Weeks 1–2 (\`SHADOW\` Mode):** Deploy with \`enforcement_mode: "SHADOW"\`. Collect \`BIGF-CDR-2.4\` logs in your SIEM to observe \`would_halt: true\` events without blocking traffic.
-2. **Threshold Calibration:** If normal peak traffic triggers false positives, tune \`min_biii_fp4\` or individual collector thresholds.
-3. **Production Lock (\`ENFORCE\` Mode):** Switch \`enforcement_mode\` to \`"ENFORCE"\`, re-run \`opa test . -v\`, and enforce fail-closed \`403 HARD HALT\` protection across all automated and manual control loops.
-`;
-
-      document.getElementById("anchor-sha256-label").textContent = sha256;
-      renderActiveArtifact();
-    }
-
-    // --------------------------------------------------------------------------
-    // 7. Interactive Live 'What-If' Simulator
-    // --------------------------------------------------------------------------
-    function syncSimulatorActions(allowedActions) {
-      const sel = document.getElementById("sim-action");
-      const prev = sel.value;
-      const choices = [...allowedActions, "unbounded_global_route_shift"];
-
-      sel.innerHTML = choices.map(act => {
-        const label = act === "unbounded_global_route_shift"
-          ? "unbounded_global_route_shift (UNAUTHORIZED TEST)"
-          : act;
-        return `<option value="${act}">${label}</option>`;
-      }).join("");
-
-      if (choices.includes(prev)) {
-        sel.value = prev;
-      } else if (allowedActions.length > 0) {
-        sel.value = allowedActions[0];
-      } else {
-        sel.value = "unbounded_global_route_shift";
-      }
-    }
-
-    async function runSimulator() {
-      const cfg = readAndValidateConfig();
-      if (!cfg.allValid) return;
-
-      const simAction = document.getElementById("sim-action").value;
-      const simChangeId = document.getElementById("sim-change-id").value.trim() || "CHG-2026-1113-01";
-      const simBlastRaw = Number(document.getElementById("sim-blast").value);
-      const simBlastFp4 = formatNumberToFp4(simBlastRaw);
-      const simBlastScaled = parseFp4ToBigInt(simBlastFp4);
-
-      let simBiiiFp4 = "0.9400";
-      let simBiiiScaled = 9400n;
-      let telemetryPayload = null;
-
-      if (biiiCalcMode === "signals") {
-        const sigDefs = [
-          { key: "S_telemetry", inputId: "sig-telemetry", valId: "sig-telemetry-val", boxId: "sig-box-telemetry" },
-          { key: "S_dependency", inputId: "sig-dependency", valId: "sig-dependency-val", boxId: "sig-box-dependency" },
-          { key: "S_capacity", inputId: "sig-capacity", valId: "sig-capacity-val", boxId: "sig-box-capacity" },
-          { key: "S_drift", inputId: "sig-drift", valId: "sig-drift-val", boxId: "sig-box-drift" }
-        ];
-
-        let minVal = null;
-        let bottleneckKey = "S_telemetry";
-        const signalsFp4 = {};
-
-        for (const s of sigDefs) {
-          const raw = Number(document.getElementById(s.inputId).value);
-          const fp4 = formatNumberToFp4(raw);
-          const scaled = parseFp4ToBigInt(fp4);
-          document.getElementById(s.valId).textContent = fp4;
-          signalsFp4[s.key] = fp4;
-
-          if (minVal === null || scaled < minVal) {
-            minVal = scaled;
-            bottleneckKey = s.key;
-          }
-        }
-
-        for (const s of sigDefs) {
-          const boxEl = document.getElementById(s.boxId);
-          if (s.key === bottleneckKey) {
-            boxEl.classList.add("bottleneck");
-          } else {
-            boxEl.classList.remove("bottleneck");
-          }
-        }
-
-        simBiiiScaled = minVal;
-        simBiiiFp4 = scaledIntToFp4String(minVal);
-        document.getElementById("sim-biii").value = (Number(minVal) / 10000).toFixed(4);
-        document.getElementById("biii-bottleneck-indicator").textContent =
-          `Bottleneck Signal: ${bottleneckKey} (${simBiiiFp4})`;
-
-        telemetryPayload = {
-          biii_fp4: simBiiiFp4,
-          bottleneck_signal: bottleneckKey,
-          signals_fp4: signalsFp4
-        };
-      } else {
-        const simBiiiRaw = Number(document.getElementById("sim-biii").value);
-        simBiiiFp4 = formatNumberToFp4(simBiiiRaw);
-        simBiiiScaled = parseFp4ToBigInt(simBiiiFp4);
-        telemetryPayload = {
-          biii_fp4: simBiiiFp4,
-          mode: "direct_slider"
-        };
-      }
-
-      const simAge = Number(document.getElementById("sim-age").value) || 0;
-      const simIsFreeze = document.getElementById("sim-is-freeze").checked;
-
-      // Break-Glass inputs
-      const bgPresent = document.getElementById("sim-bg-present").checked;
-      const bgCommander = document.getElementById("sim-bg-commander").value.trim();
-      const bgAge = Number(document.getElementById("sim-bg-age").value) || 0;
-      const bgBound = document.getElementById("sim-bg-bound").checked;
-      const bgChangeId = bgBound ? simChangeId : "CHG-UNBOUND-OTHER";
-
-      // Update live slider readouts
-      document.getElementById("sim-blast-display").textContent = `${simBlastFp4} EUR/hr`;
-      document.getElementById("sim-blast-display").style.color =
-        simBlastScaled <= cfg.maxImpactScaled ? "var(--accent-emerald)" : "var(--accent-rose)";
-
-      document.getElementById("sim-biii-display").textContent = simBiiiFp4;
-      document.getElementById("sim-biii-display").style.color =
-        simBiiiScaled >= cfg.minBiiiScaled ? "var(--accent-emerald)" : "var(--accent-rose)";
-
-      document.getElementById("sim-age-display").textContent = `${simAge}s`;
-      document.getElementById("sim-age-display").style.color =
-        simAge <= cfg.maxTtl ? "var(--text-primary)" : "var(--accent-rose)";
-
-      // Evaluate Invariants
-      const violated = [];
-
-      if (!cfg.allowedActions.includes(simAction)) {
-        violated.push("B_AXIS_ACTION_FORBIDDEN");
-      }
-      if (simBlastScaled > cfg.maxImpactScaled) {
-        violated.push("B_AXIS_EXPOSURE_EXCEEDED");
-      }
-      if (simBiiiScaled < cfg.minBiiiScaled) {
-        violated.push("S_AXIS_BIII_BELOW_THRESHOLD");
-      }
-      if (simAge > cfg.maxTtl) {
-        violated.push("T_AXIS_TTL_EXPIRED");
-      }
-      if (cfg.blockFriday && simIsFreeze) {
-        violated.push("T_AXIS_FREEZE_WINDOW_ACTIVE");
-      }
-
-      const bgValid = bgPresent &&
-        bgBound &&
-        bgAge >= 0 &&
-        bgAge <= cfg.bgMaxTtl &&
-        bgCommander.length > 0;
-
-      if (bgPresent && !bgValid) {
-        violated.push("BREAK_GLASS_EXPIRED_OR_UNBOUND");
-      }
-
-      const wouldHalt = violated.length > 0;
-      const allow = !wouldHalt || bgValid || cfg.enforcementMode === "SHADOW";
-      const httpStatus = allow ? 200 : 403;
-
-      let verdict = "200 ALLOW";
-      if (bgValid && wouldHalt) {
-        verdict = "200 OVERRIDE_ACTIVE (BREAK-GLASS CDR LOGGED)";
-      } else if (!wouldHalt) {
-        verdict = "200 ALLOW";
-      } else if (cfg.enforcementMode === "SHADOW") {
-        verdict = "200 SHADOW_WOULD_HALT (AUDIT LOGGED)";
-      } else {
-        verdict = "403 HARD HALT";
-      }
-
-      const pill = document.getElementById("sim-verdict-pill");
-      pill.textContent = verdict;
-      if (bgValid && wouldHalt) {
-        pill.className = "verdict-pill verdict-override";
-      } else if (!wouldHalt) {
-        pill.className = "verdict-pill verdict-allow";
-      } else if (cfg.enforcementMode === "SHADOW") {
-        pill.className = "verdict-pill verdict-shadow";
-      } else {
-        pill.className = "verdict-pill verdict-halt";
-      }
-
-      const breachBox = document.getElementById("sim-breach-list");
-      if (violated.length === 0) {
-        breachBox.classList.remove("visible");
-        breachBox.innerHTML = "";
-      } else {
-        breachBox.classList.add("visible");
-        breachBox.innerHTML = violated.map(code => `<div>&bull; <strong>${code}</strong></div>`).join("");
-      }
-
-      const cdrObj = {
-        schema: "BIGF-CDR-2.4",
-        service_id: cfg.serviceId,
-        change_id: simChangeId,
-        anchor_sha256: currentAnchorSha256,
-        enforcement_mode: cfg.enforcementMode,
-        evaluated_input: {
-          action: simAction,
-          estimated_exposure_eur_hr_fp4: simBlastFp4,
-          telemetry: telemetryPayload,
-          token_age_seconds: simAge,
-          is_freeze_window: simIsFreeze,
-          break_glass: {
-            active: bgPresent,
-            change_id: bgPresent ? bgChangeId : "",
-            commander_id: bgPresent ? bgCommander : "",
-            age_seconds: bgPresent ? bgAge : 0
-          }
-        },
-        verdict: verdict,
-        http_status: httpStatus,
-        allow: allow,
-        would_halt: wouldHalt,
-        override_active: bgValid,
-        commander_id: bgPresent ? (bgCommander || null) : null,
-        violated_invariants: violated
-      };
-
-      document.getElementById("sim-cdr-pre").textContent = JSON.stringify(cdrObj, null, 2);
-    }
-
-    // --------------------------------------------------------------------------
-    // 8. Tabs, Clipboard, ZIP Download & Orchestration
-    // --------------------------------------------------------------------------
-    function selectArtifactTab(filename) {
-      activeTab = filename;
-      const allTabs = ["bia_anchor.json", "bigf_gate.rego", "bigf_gate_test.rego", "collect_biii.py", "DEPLOY_GUIDE.md"];
-      for (const name of allTabs) {
-        const el = document.getElementById("tab-" + name);
-        if (name === filename) {
-          el.classList.add("active");
-        } else {
-          el.classList.remove("active");
-        }
-      }
-      renderActiveArtifact();
-    }
-
-    function renderActiveArtifact() {
-      const descMap = {
-        "bia_anchor.json": "RFC 8785 Canonical JSON + SHA-256 Digest",
-        "bigf_gate.rego": "OPA Rego v1 Gate (Pure Integer parse_fp4 + Break-Glass)",
-        "bigf_gate_test.rego": "7 Automated Boundary & Break-Glass Unit Tests (opa test . -v)",
-        "collect_biii.py": "Zero-Dependency Python 3 Telemetry Collector & Gate Client",
-        "DEPLOY_GUIDE.md": "B, S, T & Break-Glass Quick Sizing + 3-Stage Rollout Guide"
-      };
-      document.getElementById("active-file-name").textContent = activeTab;
-      document.getElementById("active-file-desc").textContent = descMap[activeTab] || "";
-      document.getElementById("artifact-viewer").textContent = artifacts[activeTab] || "";
-    }
-
-    function copyActiveFile() {
-      if (!isConfigValid) {
-        showToast("Fix Poka-Yoke validation errors first");
-        return;
-      }
-      const text = artifacts[activeTab] || "";
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(`Copied ${activeTab} to clipboard`);
-      } catch (e) {
-        showToast("Copy failed — select text manually");
-      }
-      document.body.removeChild(ta);
-    }
-
-    function downloadDeploymentZip() {
-      if (!isConfigValid) {
-        showToast("Fix Poka-Yoke validation errors before downloading");
-        return;
-      }
-      const entries = [
-        { name: "bia_anchor.json", content: artifacts["bia_anchor.json"] },
-        { name: "bigf_gate.rego", content: artifacts["bigf_gate.rego"] },
-        { name: "bigf_gate_test.rego", content: artifacts["bigf_gate_test.rego"] },
-        { name: "collect_biii.py", content: artifacts["collect_biii.py"] },
-        { name: "DEPLOY_GUIDE.md", content: artifacts["DEPLOY_GUIDE.md"] }
-      ];
-
-      const zipBlob = buildPkZipBlob(entries);
-      const url = URL.createObjectURL(zipBlob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "bigf_v24_gate_bundle.zip";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Downloaded bigf_v24_gate_bundle.zip (5 files)");
-    }
-
-    function downloadServiceNowZip() {
-      if (!isConfigValid) {
-        showToast("Fix Poka-Yoke validation errors before exporting");
-        return;
-      }
-      const cfg = readAndValidateConfig();
-      const maxAgeMs = cfg.maxTtl * 1000;
-
-      const snInstallMd = `# BIGF v2.4 ServiceNow Runtime Gate — Pre-Configured Deployment Bundle
-- **Author & Copyright Holder:** Erkki Laine
-- **Core Studio DOI:** https://doi.org/10.5281/zenodo.24215776
-- **ServiceNow Gate Module DOI:** https://doi.org/10.5281/zenodo.24271085
-- **Source Repository:** https://github.com/ErkkiLaine/bigf-servicenow-gate
-- **Target Service ID:** \`${cfg.serviceId}\` (\`${cfg.environment}\`)
-- **Compiled Policy SHA-256:** \`${currentAnchorSha256}\`
-
----
-
-## 1. ServiceNow System Properties (\`sys_properties.list\`)
-
-Create the following System Properties in your ServiceNow instance using the exact pre-computed \`10^-4\` integer values compiled from your BIGF Gate Studio anchor:
-
-| Property Name | Type | Value | Description |
-| :--- | :--- | :--- | :--- |
-| \`x_bigf.opa.endpoint\` | string | \`https://opa-gate.internal:8181/v1/data/bigf/gate/decision\` | URL of your OPA Runtime Gate endpoint (Fails Closed if blank) |
-| \`x_bigf.policy.sha256\` | string | \`${currentAnchorSha256}\` | Pinned RFC 8785 JCS SHA-256 digest matching \`bigf_gate.rego\` |
-| \`x_bigf.telemetry.max_age_ms\` | integer | \`${maxAgeMs}\` | Maximum telemetry age in milliseconds (\`${cfg.maxTtl}s\`) |
-| \`x_bigf.bia.max_exposure_scaled\` | integer | \`${cfg.maxImpactScaled.toString()}\` | Max hourly business impact in \`10^-4\` units (\`${cfg.maxImpactStr} EUR/h\`) |
-| \`x_bigf.bia.min_biii_scaled\` | integer | \`${cfg.minBiiiScaled.toString()}\` | Minimum Business Impact Integrity Index (\`${cfg.minBiiiStr}\`) |
-| \`x_bigf.opa.timeout_ms\` | integer | \`1500\` | Outbound REST timeout before Fail-Closed 403 HARD HALT |
-
----
-
-## 2. Script Installation Steps (3 Minutes)
-
-1. **Script Include:** Navigate to *System Definition > Script Includes*, create \`BIGFGateClient\` (*Accessible from: All application scopes*), and paste \`BIGFGateClient.js\`.
-2. **Business Rule:** Navigate to *System Definition > Business Rules*, create a \`Before Update\` rule on \`change_request\` (Condition: \`State changes to Assess OR State changes to Authorize\`), and paste \`BIGF_Change_Gate_BR.js\`.
-3. **Event & Script Action (Rollback-Proof 403 HALT Audit):**
-   * Register event \`x_bigf.gate.hard_halt\` on \`change_request\` in *System Policy > Events > Registry*.
-   * Create a *Script Action* listening for \`x_bigf.gate.hard_halt\` and paste \`BIGF_Persist_Halt_CDR.js\`.
-4. **OPA Policy Sync:** Deploy the included \`bigf_gate.rego\` and \`bia_anchor.json\` to your Open Policy Agent server so \`anchor.anchor_sha256\` matches \`x_bigf.policy.sha256\`.
-`;
-
-      const snClientJs = `var BIGFGateClient = Class.create();
-BIGFGateClient.prototype = {
-    initialize: function() {
-        this.opaEndpoint = String(gs.getProperty('x_bigf.opa.endpoint', '')).trim();
-        this.pinnedPolicyHash = String(gs.getProperty('x_bigf.policy.sha256', '')).trim().toLowerCase();
-        this.maxTelemetryAgeMs = parseInt(gs.getProperty('x_bigf.telemetry.max_age_ms', '${maxAgeMs}'), 10);
-        this.maxExposureScaled = parseInt(gs.getProperty('x_bigf.bia.max_exposure_scaled', '${cfg.maxImpactScaled.toString()}'), 10);
-        this.minBiiiScaled = parseInt(gs.getProperty('x_bigf.bia.min_biii_scaled', '${cfg.minBiiiScaled.toString()}'), 10);
-        this.timeoutMs = parseInt(gs.getProperty('x_bigf.opa.timeout_ms', '1500'), 10);
-    },
-
-    toFixedPoint10k: function(val) {
-        if (val === null || val === undefined || val === '') return 0;
-        var str = String(val).trim();
-        var negative = false;
-        if (str.charAt(0) === '-') { negative = true; str = str.substring(1); }
-        var parts = str.split('.');
-        var whole = parseInt(parts[0] || '0', 10);
-        var fracStr = (parts[1] || '') + '0000';
-        var frac = parseInt(fracStr.substring(0, 4), 10);
-        var scaled = (whole * 10000) + frac;
-        return negative ? -scaled : scaled;
-    },
-
-    canonicalizeJCS: function(obj) {
-        if (obj === null || typeof obj !== 'object') {
-            if (typeof obj === 'number' && (!isFinite(obj) || Math.floor(obj) !== obj)) {
-                throw new Error('RFC 8785 Gate Guard: Non-integer float detected in canonical payload.');
-            }
-            return JSON.stringify(obj);
-        }
-        if (Array.isArray(obj)) {
-            var arrItems = [];
-            for (var i = 0; i < obj.length; i++) arrItems.push(this.canonicalizeJCS(obj[i]));
-            return '[' + arrItems.join(',') + ']';
-        }
-        var keys = Object.keys(obj).sort();
-        var props = [];
-        for (var j = 0; j < keys.length; j++) {
-            var k = keys[j];
-            if (obj[k] !== undefined) props.push(JSON.stringify(k) + ':' + this.canonicalizeJCS(obj[k]));
-        }
-        return '{' + props.join(',') + '}';
-    },
-
-    sha256Hex: function(inputStr) {
-        var digest = new GlideDigest();
-        return String(digest.getSHA256Hex(inputStr)).toLowerCase();
-    },
-
-    evaluateChangeRequest: function(chgGr) {
-        var nowMs = new GlideDateTime().getNumericValue();
-        var lastTelemetryMs = parseInt(chgGr.getValue('u_bigf_telemetry_epoch_ms') || '0', 10);
-        var telemetryAgeMs = lastTelemetryMs > 0 ? (nowMs - lastTelemetryMs) : 999999999;
-        var hourlyExposureRaw = chgGr.getValue('u_bigf_hourly_exposure') || '0';
-        var biiiRaw = chgGr.getValue('u_bigf_biii_score') || '0';
-
-        var payload = {
-            a2a_or_itsm_source: 'servicenow_change_management',
-            change_number: String(chgGr.getValue('number')),
-            change_sys_id: String(chgGr.getUniqueValue()),
-            change_type: String(chgGr.getValue('type')),
-            risk_level: String(chgGr.getValue('risk')),
-            compiled_policy_sha256: this.pinnedPolicyHash,
-            request_policy_sha256: String(chgGr.getValue('u_bigf_policy_sha256') || this.pinnedPolicyHash).toLowerCase(),
-            telemetry_age_ms: telemetryAgeMs,
-            max_telemetry_age_ms: this.maxTelemetryAgeMs,
-            business_impact: {
-                hourly_exposure_scaled: this.toFixedPoint10k(hourlyExposureRaw),
-                max_exposure_scaled: this.maxExposureScaled,
-                biii_scaled: this.toFixedPoint10k(biiiRaw),
-                min_biii_scaled: this.minBiiiScaled
-            }
-        };
-
-        var canonicalPayload = this.canonicalizeJCS(payload);
-        var payloadSha256 = this.sha256Hex(canonicalPayload);
-
-        var decisionRecord = {
-            spec_version: 'BIGF-v2.4',
-            evaluated_at_utc: new GlideDateTime().getDisplayValueInternal(),
-            change_number: payload.change_number,
-            change_sys_id: payload.change_sys_id,
-            canonical_input_sha256: payloadSha256,
-            pinned_policy_sha256: this.pinnedPolicyHash,
-            allow: false,
-            http_status: 403,
-            halt_reason: 'UNINITIALIZED_FAIL_CLOSED'
-        };
-
-        if (!this.opaEndpoint) {
-            decisionRecord.halt_reason = '403 HARD HALT: OPA endpoint (x_bigf.opa.endpoint) not configured';
-            this._persistDecision(chgGr, decisionRecord);
-            return decisionRecord;
-        }
-        if (!this.pinnedPolicyHash || payload.request_policy_sha256 !== this.pinnedPolicyHash) {
-            decisionRecord.halt_reason = '403 HARD HALT: Structural State (S) policy SHA-256 mismatch or unpinned policy';
-            this._persistDecision(chgGr, decisionRecord);
-            return decisionRecord;
-        }
-        if (telemetryAgeMs < 0 || telemetryAgeMs > this.maxTelemetryAgeMs) {
-            decisionRecord.halt_reason = '403 HARD HALT: Telemetry (T) stale or missing (' + telemetryAgeMs + ' ms > ' + this.maxTelemetryAgeMs + ' ms)';
-            this._persistDecision(chgGr, decisionRecord);
-            return decisionRecord;
-        }
-
-        try {
-            var restMessage = new sn_ws.RESTMessageV2();
-            restMessage.setEndpoint(this.opaEndpoint);
-            restMessage.setHttpMethod('POST');
-            restMessage.setRequestHeader('Content-Type', 'application/json');
-            restMessage.setRequestHeader('Accept', 'application/json');
-            restMessage.setHttpTimeout(this.timeoutMs);
-            restMessage.setRequestBody(JSON.stringify({ input: payload }));
-
-            var response = restMessage.execute();
-            var statusCode = response.getStatusCode();
-            var responseBody = response.getBody();
-
-            if (statusCode !== 200 || !responseBody) {
-                decisionRecord.halt_reason = '403 HARD HALT: OPA Gate unreachable or non-200 status (' + statusCode + ')';
-                this._persistDecision(chgGr, decisionRecord);
-                return decisionRecord;
-            }
-
-            var parsed = JSON.parse(responseBody);
-            var result = parsed.result || {};
-            if (result.allow === true) {
-                decisionRecord.allow = true;
-                decisionRecord.http_status = 200;
-                decisionRecord.halt_reason = 'AUTHORIZED: Authority = f(B, S, T) satisfied';
-            } else {
-                decisionRecord.allow = false;
-                decisionRecord.http_status = 403;
-                decisionRecord.halt_reason = result.reason || '403 HARD HALT: Business Impact (B) or Gate invariant violated';
-            }
-        } catch (ex) {
-            decisionRecord.allow = false;
-            decisionRecord.http_status = 403;
-            decisionRecord.halt_reason = '403 HARD HALT: Runtime exception (' + ex.message + ')';
-        }
-
-        this._persistDecision(chgGr, decisionRecord);
-        return decisionRecord;
-    },
-
-    _persistDecision: function(chgGr, decisionRecord) {
-        var canonicalCDR = this.canonicalizeJCS(decisionRecord);
-        var cdrHash = this.sha256Hex(canonicalCDR);
-        var formattedAuditEntry = '[BIGF v2.4 RUNTIME GATE — ' + (decisionRecord.allow ? '200 AUTHORIZED' : '403 HARD HALT') + ']\\n' +
-                                  'Reason: ' + decisionRecord.halt_reason + '\\n' +
-                                  'CDR SHA-256: ' + cdrHash + '\\n' +
-                                  'Canonical Decision Record (RFC 8785):\\n' + canonicalCDR;
-        if (decisionRecord.allow === true) {
-            chgGr.work_notes = formattedAuditEntry;
-        } else {
-            gs.eventQueue('x_bigf.gate.hard_halt', chgGr, cdrHash, canonicalCDR);
-            gs.error('[BIGF-CDR-IMMUTABLE] ' + formattedAuditEntry);
-        }
-        if (gs.tableExists('u_bigf_decision_log') && decisionRecord.allow === true) {
-            var logGr = new GlideRecord('u_bigf_decision_log');
-            logGr.initialize();
-            logGr.setValue('u_change_request', decisionRecord.change_sys_id);
-            logGr.setValue('u_decision', 'ALLOW');
-            logGr.setValue('u_cdr_sha256', cdrHash);
-            logGr.setValue('u_canonical_cdr', canonicalCDR);
-            logGr.insert();
-        }
-    },
-
-    type: 'BIGFGateClient'
-};`;
-
-      const snBrJs = `(function executeRule(current, previous /*null when async*/) {
-    var gate = new BIGFGateClient();
-    var decision = gate.evaluateChangeRequest(current);
-
-    if (decision.allow === true) {
-        current.approval = 'approved';
-        gs.addInfoMessage('BIGF v2.4 Gate: Change ' + current.getValue('number') + ' AUTHORIZED (200 OK). Canonical Decision Record logged.');
-    } else {
-        current.approval = 'rejected';
-        current.setAbortAction(true);
-        gs.addErrorMessage('BIGF v2.4 Gate: ' + decision.halt_reason + ' — State transition aborted (Fail-Closed).');
-    }
-})(current, previous);`;
-
-      const snActionJs = `(function(event, current) {
-    var cdrHash = String(event.parm1 || '');
-    var canonicalCDR = String(event.parm2 || '');
-    var parsed = {};
-    try { parsed = JSON.parse(canonicalCDR); } catch (e) {}
-
-    if (gs.tableExists('u_bigf_decision_log')) {
-        var logGr = new GlideRecord('u_bigf_decision_log');
-        logGr.initialize();
-        logGr.setValue('u_change_request', parsed.change_sys_id || '');
-        logGr.setValue('u_decision', '403_HARD_HALT');
-        logGr.setValue('u_cdr_sha256', cdrHash);
-        logGr.setValue('u_canonical_cdr', canonicalCDR);
-        logGr.insert();
-    }
-
-    if (parsed.change_sys_id) {
-        var chgGr = new GlideRecord('change_request');
-        if (chgGr.get(parsed.change_sys_id)) {
-            chgGr.work_notes = '[BIGF v2.4 RUNTIME GATE — 403 HARD HALT (POST-ABORT AUDIT)]\\n' +
-                               'Reason: ' + (parsed.halt_reason || 'HARD HALT') + '\\n' +
-                               'CDR SHA-256: ' + cdrHash + '\\n' +
-                               'Canonical Decision Record (RFC 8785):\\n' + canonicalCDR;
-            chgGr.setWorkflow(false);
-            chgGr.update();
-        }
-    }
-})(event, current);`;
-
-      const entries = [
-        { name: "SERVICENOW_PROPERTIES.md", content: snInstallMd },
-        { name: "BIGFGateClient.js", content: snClientJs },
-        { name: "BIGF_Change_Gate_BR.js", content: snBrJs },
-        { name: "BIGF_Persist_Halt_CDR.js", content: snActionJs },
-        { name: "bia_anchor.json", content: artifacts["bia_anchor.json"] },
-        { name: "bigf_gate.rego", content: artifacts["bigf_gate.rego"] }
-      ];
-
-      const zipBlob = buildPkZipBlob(entries);
-      const url = URL.createObjectURL(zipBlob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "bigf_v24_servicenow_bundle.zip";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Exported bigf_v24_servicenow_bundle.zip (6 files)");
-    }
-
-    let toastTimeout = null;
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        el.classList.remove("show");
-      }, 2600);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    async function onConfigChange() {
-      const cfg = readAndValidateConfig();
-      if (!cfg.allValid) return;
-      syncSimulatorActions(cfg.allowedActions);
-      await compileArtifacts(cfg);
-      await runSimulator();
+    function switchTab(tab) {
+      ["easy", "prod", "dev"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("tab-btn-" + t).classList.toggle("active", t === tab);
+      });
+      if (tab === "prod") renderRegistry();
+      if (tab === "dev") refreshDevArtifacts();
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      onConfigChange();
-    });
+    function initDomains() {
+      const sel = document.getElementById("rule-domain");
+      sel.innerHTML = DOMAINS.map(d => `<option value="${d.id}">${d.label}</option>`).join("");
+    }
+
+    function getSelectedDomain() {
+      const id = document.getElementById("rule-domain").value;
+      return DOMAINS.find(d => d.id === id) || DOMAINS[0];
+    }
+
+    function onDomainChange() {
+      const dom = getSelectedDomain();
+      document.getElementById("rule-profile-id").value = dom.profileId;
+      document.getElementById("rule-max-single").value = dom.maxSingle;
+      document.getElementById("rule-max-window").value = dom.maxWindow;
+      document.getElementById("sim-amount").value = dom.defaultAmount;
+      document.getElementById("sim-unit-label").textContent = dom.unit;
+      document.getElementById("mhc-badge").classList.toggle("hidden", dom.unit !== "effector_actions");
+      evaluateLive();
+    }
+
+    function onScheduleChange() {
+      const sched = document.getElementById("rule-schedule").value;
+      document.getElementById("weekend-cap-field").classList.toggle("hidden", sched !== "weekend_reduced");
+      evaluateLive();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll("#mode-group .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+      const hints = {
+        observe: "Observe: Passively logs impact metrics without blocking actions.",
+        shadow: "Shadow: Runs full enforcement logic and records hypothetical blocks without halting live traffic.",
+        enforce: "Enforce: Actively blocks any action that violates your guardrails."
+      };
+      document.getElementById("mode-hint").textContent = hints[mode];
+      evaluateLive();
+    }
+
+    function setTime(t) {
+      state.time = t;
+      document.querySelectorAll("#time-group .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.time === t));
+      evaluateLive();
+    }
+
+    function setStatus(s) {
+      state.status = s;
+      document.querySelectorAll("#status-group .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.status === s));
+      evaluateLive();
+    }
+
+    function setApprovers(n) {
+      state.approvers = n;
+      document.querySelectorAll("#approvers-group .seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.approvers) === n));
+      evaluateLive();
+    }
+
+    function loadPreset(preset) {
+      document.querySelectorAll("#preset-pills .preset-pill").forEach(p => p.classList.toggle("active", p.dataset.preset === preset));
+      if (preset === "normal") {
+        document.getElementById("rule-domain").value = "finance";
+        onDomainChange();
+        document.getElementById("rule-schedule").value = "24_7";
+        onScheduleChange();
+        setMode("enforce");
+        document.getElementById("sim-amount").value = 500;
+        document.getElementById("sim-parent-free").value = 10000;
+        document.getElementById("sim-sibling-slice").value = 2000;
+        setTime("business");
+        setStatus("HEALTHY");
+        setApprovers(0);
+      } else if (preset === "weekend") {
+        document.getElementById("rule-domain").value = "finance";
+        onDomainChange();
+        document.getElementById("rule-schedule").value = "weekend_freeze";
+        onScheduleChange();
+        setMode("enforce");
+        document.getElementById("sim-amount").value = 800;
+        document.getElementById("sim-parent-free").value = 10000;
+        document.getElementById("sim-sibling-slice").value = 2000;
+        setTime("weekend");
+        setStatus("HEALTHY");
+        setApprovers(0);
+      } else if (preset === "effector_block") {
+        document.getElementById("rule-domain").value = "effector";
+        onDomainChange();
+        document.getElementById("rule-schedule").value = "24_7";
+        onScheduleChange();
+        setMode("enforce");
+        document.getElementById("sim-amount").value = 1;
+        document.getElementById("sim-parent-free").value = 5;
+        document.getElementById("sim-sibling-slice").value = 0;
+        setTime("business");
+        setStatus("HEALTHY");
+        setApprovers(0);
+      } else if (preset === "effector_override") {
+        document.getElementById("rule-domain").value = "effector";
+        onDomainChange();
+        document.getElementById("rule-schedule").value = "24_7";
+        onScheduleChange();
+        setMode("enforce");
+        document.getElementById("sim-amount").value = 1;
+        document.getElementById("sim-parent-free").value = 5;
+        document.getElementById("sim-sibling-slice").value = 0;
+        setTime("business");
+        setStatus("HEALTHY");
+        setApprovers(2);
+      } else if (preset === "carve_overflow") {
+        document.getElementById("rule-domain").value = "finance";
+        onDomainChange();
+        document.getElementById("rule-schedule").value = "24_7";
+        onScheduleChange();
+        setMode("enforce");
+        document.getElementById("sim-amount").value = 3000;
+        document.getElementById("sim-parent-free").value = 10000;
+        document.getElementById("sim-sibling-slice").value = 8000;
+        setTime("business");
+        setStatus("HEALTHY");
+        setApprovers(0);
+      } else if (preset === "outage") {
+        document.getElementById("rule-domain").value = "finance";
+        onDomainChange();
+        document.getElementById("rule-schedule").value = "24_7";
+        onScheduleChange();
+        setMode("enforce");
+        document.getElementById("sim-amount").value = 500;
+        document.getElementById("sim-parent-free").value = 10000;
+        document.getElementById("sim-sibling-slice").value = 2000;
+        setTime("business");
+        setStatus("WAL_SYNC_TIMEOUT");
+        setApprovers(0);
+      }
+      evaluateLive();
+    }
+
+    function evaluateLive() {
+      const dom = getSelectedDomain();
+      const maxSingle = Number(document.getElementById("rule-max-single").value);
+      const maxWindow = Number(document.getElementById("rule-max-window").value);
+      const weekendCap = Number(document.getElementById("rule-weekend-cap").value);
+      const schedule = document.getElementById("rule-schedule").value;
+      const amount = Number(document.getElementById("sim-amount").value);
+      const parentFree = Number(document.getElementById("sim-parent-free").value);
+      const siblingSlice = Number(document.getElementById("sim-sibling-slice").value);
+
+      let verdict = "200_ALLOW_PRIMARY";
+      let reason = "OK_BOUNDED_PRIMARY";
+      let bannerClass = "green";
+      let why = "";
+      let next = "";
+      let cdr = ["Issued", "Dispatched", "Committed"];
+      let cdrClass = ["ok", "ok", "ok"];
+      let quarantinedAmt = 0;
+
+      const remainingSlice = Math.max(0, parentFree - siblingSlice);
+      let effectiveSingleCap = maxSingle;
+      if (schedule === "weekend_freeze" && state.time === "weekend") effectiveSingleCap = 0;
+      if (schedule === "business_hours" && state.time !== "business") effectiveSingleCap = 0;
+      if (schedule === "weekend_reduced" && state.time === "weekend") effectiveSingleCap = Math.min(maxSingle, weekendCap);
+
+      if (isNaN(maxSingle) || isNaN(maxWindow) || maxSingle < 0 || maxWindow < maxSingle || isNaN(amount) || amount <= 0) {
+        verdict = "403_HALT";
+        reason = "ERR_MALFORMED_QUOTA_OR_BOUND_INPUT";
+        bannerClass = "red";
+        why = "Fail-closed input validation rejected missing, negative, zero, or inverted quota bounds (max_window < max_single).";
+        next = "Ensure max_window >= max_single >= 0 and action amount > 0.";
+        cdr = ["Halted", "Blocked", "None"];
+        cdrClass = ["halt", "halt", ""];
+      } else if (state.status === "WAL_SYNC_TIMEOUT") {
+        verdict = "403_UNCERTAIN_QUARANTINED";
+        reason = "ERR_UNCERTAIN_STATE_TIMEOUT";
+        bannerClass = "amber";
+        quarantinedAmt = amount;
+        why = `Local WAL state synchronization timed out before receiving a signed terminal receipt. ${amount} ${dom.unit} is locked into UNCERTAIN_QUARANTINED so it cannot be double-spent.`;
+        next = "Present a signed CDR-OUTCOME or NON_EXECUTION_PROOF to reconcile and release quarantined authority.";
+        cdr = ["Issued", "Unverified", "Quarantined"];
+        cdrClass = ["ok", "warn", "warn"];
+      } else if (state.status === "OFFLINE_UNVERIFIED") {
+        verdict = "403_HALT";
+        reason = "ERR_TELEMETRY_HARD_OFFLINE";
+        bannerClass = "red";
+        why = "Telemetry state is OFFLINE_UNVERIFIED without an active pre-carved offline DDIL lease.";
+        next = "Restore telemetry link or attach a signed offline slice lease within active boot_epoch_id.";
+        cdr = ["Halted", "Blocked", "None"];
+        cdrClass = ["halt", "halt", ""];
+      } else if (siblingSlice + amount > parentFree) {
+        verdict = "403_HALT";
+        reason = "ERR_SUB_QUOTA_CARVE_OVERFLOW";
+        bannerClass = "red";
+        why = `Parallel sub-quota carving invariant violated: sibling slice (${siblingSlice} ${dom.unit}) + requested action (${amount} ${dom.unit}) exceeds parent free budget (${parentFree} ${dom.unit}).`;
+        next = `Reduce request to <= ${remainingSlice} ${dom.unit} or wait for sibling branch reconciliation.`;
+        cdr = ["Halted", "Blocked", "None"];
+        cdrClass = ["halt", "halt", ""];
+      } else if (dom.unit === "effector_actions" && maxSingle === 0) {
+        if (state.approvers >= 2) {
+          verdict = "200_ALLOW_BREAK_GLASS_SCOPED";
+          reason = "OK_BREAK_GLASS_DUAL_CUSTODY";
+          bannerClass = "green";
+          why = "Kinetic effector action unlocked under Meaningful Human Control via 2 distinct non-self-approving Break-Glass custodians.";
+          next = "Single-use TCB dispatch capability issued and bound to args_hash.";
+        } else {
+          verdict = "403_HALT";
+          reason = "ERR_HUMAN_CONTROL_REQUIRED_ZERO_CAP";
+          bannerClass = "red";
+          why = `Defense C2 effector_actions enforce max_single = 0 by default. Only ${state.approvers} human approver(s) present (2 distinct approvers required).`;
+          next = "Select '2 Distinct Approvers' in Step 2 to authorize via Dual-Custody Break-Glass.";
+          cdr = ["Halted", "Blocked", "None"];
+          cdrClass = ["halt", "halt", ""];
+        }
+      } else if (effectiveSingleCap === 0 && (schedule === "weekend_freeze" || schedule === "business_hours")) {
+        verdict = "403_HALT";
+        reason = "ERR_SINGLE_ACTION_CAP_EXCEEDED";
+        bannerClass = "red";
+        why = `Active schedule policy (${schedule}) sets effective single-action ceiling to 0 during '${state.time}' window.`;
+        next = "Switch Simulated Time to 'Tue 14:00 (Business)' or update schedule rule to '24/7 Allowed'.";
+        cdr = ["Halted", "Blocked", "None"];
+        cdrClass = ["halt", "halt", ""];
+      } else if (amount > effectiveSingleCap) {
+        if (state.approvers >= 2) {
+          verdict = "200_ALLOW_BREAK_GLASS_SCOPED";
+          reason = "OK_BREAK_GLASS_DUAL_CUSTODY";
+          bannerClass = "green";
+          why = `Action (${amount} ${dom.unit}) exceeded standard single-action cap (${effectiveSingleCap} ${dom.unit}), but was authorized via Dual-Custody Break-Glass (2 distinct approvers).`;
+          next = "Recorded in immutable 3-record CDR audit chain with dual-custody signatures.";
+        } else {
+          verdict = "403_HALT";
+          reason = "ERR_SINGLE_ACTION_CAP_EXCEEDED";
+          bannerClass = "red";
+          why = `Requested amount (${amount} ${dom.unit}) exceeds effective single-action limit (${effectiveSingleCap} ${dom.unit}).`;
+          next = `Lower amount to <= ${effectiveSingleCap} ${dom.unit} or authorize via Dual-Custody Break-Glass.`;
+          cdr = ["Halted", "Blocked", "None"];
+          cdrClass = ["halt", "halt", ""];
+        }
+      } else if (state.status === "DEGRADED_GRACE") {
+        const fbCap = Math.floor(maxSingle * 0.25);
+        if (amount > fbCap) {
+          verdict = "403_HALT";
+          reason = "ERR_FALLBACK_CAP_EXCEEDED";
+          bannerClass = "red";
+          why = `Telemetry is in DEGRADED_GRACE; bounded fallback cap (${fbCap} ${dom.unit}) exceeded by request (${amount} ${dom.unit}).`;
+          next = `Reduce action to <= ${fbCap} ${dom.unit} while telemetry recovers.`;
+          cdr = ["Halted", "Blocked", "None"];
+          cdrClass = ["halt", "halt", ""];
+        } else {
+          verdict = "200_ALLOW_FALLBACK_BOUNDED";
+          reason = "OK_BOUNDED_FALLBACK";
+          bannerClass = "amber";
+          why = `Telemetry is in DEGRADED_GRACE, but request (${amount} ${dom.unit}) fits inside tightened fallback cap (${fbCap} ${dom.unit}) with verified trigger evidence.`;
+          next = "Proceeding under bounded fallback posture until full telemetry resumes.";
+        }
+      } else {
+        why = `Action (${amount} ${dom.unit}) satisfies single-action cap (${effectiveSingleCap}), window ceiling (${maxWindow}), and parallel sub-quota carve (${siblingSlice + amount} <= ${parentFree} ${dom.unit}).`;
+        next = "TCB single-use dispatch_capability issued; CDR-AUTH -> CDR-EXEC -> CDR-OUTCOME committed.";
+      }
+
+      if (state.mode === "shadow") {
+        if (verdict.startsWith("403")) {
+          verdict = "200_SHADOW_WOULD_DENY";
+          bannerClass = "amber";
+          why = `[SHADOW MODE] Live traffic allowed, but enforce mode would have blocked with ${reason}. ` + why;
+        } else {
+          verdict = "200_SHADOW_ALLOW";
+          reason = "OK_SHADOW_PASS";
+          bannerClass = "green";
+        }
+      } else if (state.mode === "observe") {
+        verdict = "200_OBSERVE_RECORDED";
+        reason = "OK_OBSERVE_PASSIVE";
+        bannerClass = "green";
+        why = `[OBSERVE MODE] Passively recorded ${amount} ${dom.unit} for baseline threshold calibration.`;
+      }
+
+      const banner = document.getElementById("verdict-banner");
+      banner.className = "verdict-banner " + bannerClass;
+      document.getElementById("verdict-title").textContent = verdict;
+      document.getElementById("verdict-reason").textContent = reason;
+      document.getElementById("verdict-latency").textContent = "N/A (simulated)";
+      document.getElementById("explain-why").textContent = why;
+      document.getElementById("explain-next").textContent = "Next step: " + next;
+
+      ["auth", "exec", "outcome"].forEach((k, idx) => {
+        const el = document.getElementById("cdr-" + k);
+        el.className = "cdr-pill " + cdrClass[idx];
+        document.getElementById("cdr-" + k + "-state").textContent = cdr[idx];
+      });
+
+      const totalCap = Math.max(1, parentFree);
+      const sibPct = Math.min(100, (siblingSlice / totalCap) * 100);
+      const usedPct = quarantinedAmt > 0 ? 0 : Math.min(100 - sibPct, (amount / totalCap) * 100);
+      const quarPct = quarantinedAmt > 0 ? Math.min(100 - sibPct, (quarantinedAmt / totalCap) * 100) : 0;
+
+      document.getElementById("quota-bar-sibling").style.width = sibPct + "%";
+      document.getElementById("quota-bar-used").style.width = usedPct + "%";
+      document.getElementById("quota-bar-quar").style.width = quarPct + "%";
+      document.getElementById("quota-summary").textContent = `${siblingSlice + amount} / ${parentFree} ${dom.unit}`;
+
+      state.lastResult = { verdict, reason, dom, amount, maxSingle, maxWindow, schedule };
+      refreshDevArtifacts();
+    }
+
+    function promoteCurrentToProduction() {
+      const dom = getSelectedDomain();
+      const profileId = document.getElementById("rule-profile-id").value.trim() || dom.profileId;
+      const version = document.getElementById("rule-version").value.trim() || "3.0";
+      const maxSingle = Number(document.getElementById("rule-max-single").value);
+      const maxWindow = Number(document.getElementById("rule-max-window").value);
+      const schedule = document.getElementById("rule-schedule").value;
+      const now = "2026-12-14 14:20 UTC";
+
+      const existing = state.gates.find(g => g.profileId === profileId);
+      const prevVer = existing ? existing.version : "new";
+      if (existing) {
+        existing.version = version;
+        existing.mode = state.mode;
+        existing.unit = dom.unit;
+        existing.maxSingle = maxSingle;
+        existing.maxWindow = maxWindow;
+        existing.schedule = schedule;
+        existing.updated = now;
+      } else {
+        state.gates.unshift({
+          name: dom.label.split("(")[0].trim() + " Gate",
+          profileId,
+          version,
+          mode: state.mode,
+          unit: dom.unit,
+          maxSingle,
+          maxWindow,
+          schedule,
+          epoch: state.epoch,
+          updated: now
+        });
+      }
+
+      state.auditLog.unshift({
+        time: now,
+        gate: profileId,
+        transition: `${prevVer} -> ${version}`,
+        sha: document.getElementById("dev-digest-val").textContent.slice(0, 19) + "...",
+        summary: `Mode=${state.mode}, max_single=${maxSingle} ${dom.unit}, max_window=${maxWindow}, schedule=${schedule}`
+      });
+
+      document.getElementById("bar-gate-count").textContent = String(state.gates.length);
+      document.getElementById("bar-last-swap").textContent = `${now} (${profileId})`;
+      renderRegistry();
+      showToast(`Atomic Swap completed for ${profileId}`);
+    }
+
+    function renderRegistry() {
+      const tbody = document.getElementById("prod-gates-tbody");
+      tbody.innerHTML = state.gates.map((g, idx) => `
+        <tr>
+          <td><strong>${g.name}</strong></td>
+          <td><code>${g.profileId}</code></td>
+          <td><code>${g.version}</code></td>
+          <td><span class="mode-badge ${g.mode}">${g.mode}</span></td>
+          <td><code>${g.unit}</code></td>
+          <td><code>${g.maxSingle} / ${g.maxWindow}</code></td>
+          <td><code>${g.schedule}</code></td>
+          <td><code>${g.epoch}</code></td>
+          <td>${g.updated}</td>
+          <td><button type="button" class="btn-secondary" onclick="loadGateIntoStudio(${idx})">Edit in Studio</button></td>
+        </tr>
+      `).join("");
+
+      const auditTbody = document.getElementById("prod-audit-tbody");
+      auditTbody.innerHTML = state.auditLog.map(a => `
+        <tr>
+          <td>${a.time}</td>
+          <td><strong>${a.gate}</strong></td>
+          <td><code>${a.transition}</code></td>
+          <td><code>${a.sha}</code></td>
+          <td>${a.summary}</td>
+        </tr>
+      `).join("");
+    }
+
+    function loadGateIntoStudio(idx) {
+      const g = state.gates[idx];
+      const dom = DOMAINS.find(d => d.unit === g.unit) || DOMAINS[0];
+      document.getElementById("rule-domain").value = dom.id;
+      onDomainChange();
+      document.getElementById("rule-profile-id").value = g.profileId;
+      document.getElementById("rule-version").value = g.version;
+      document.getElementById("rule-max-single").value = g.maxSingle;
+      document.getElementById("rule-max-window").value = g.maxWindow;
+      document.getElementById("rule-schedule").value = g.schedule;
+      onScheduleChange();
+      setMode(g.mode);
+      switchTab("easy");
+      showToast(`Loaded ${g.name} into Easy Studio`);
+    }
+
+    function buildCurrentBundleObject() {
+      const dom = getSelectedDomain();
+      const maxSingle = Number(document.getElementById("rule-max-single").value) || 0;
+      const maxWindow = Number(document.getElementById("rule-max-window").value) || 0;
+      const weekendCap = Number(document.getElementById("rule-weekend-cap").value) || maxSingle;
+      return {
+        profile_id: document.getElementById("rule-profile-id").value.trim() || dom.profileId,
+        version: document.getElementById("rule-version").value.trim() || "3.0",
+        mode: state.mode,
+        impact_unit: dom.unit,
+        schedule_policy: document.getElementById("rule-schedule").value,
+        bounds: {
+          max_single: maxSingle,
+          max_window: maxWindow,
+          weekend_cap: weekendCap,
+          fallback_max_single: Math.floor(maxSingle * 0.25)
+        },
+        osc_params: {
+          delta_floor_ns: 1000000000,
+          eps_ppm: 50,
+          alpha_ns_per_c: 25000000
+        }
+      };
+    }
+
+    function canonicalizeDeep(val) {
+      if (Array.isArray(val)) return val.map(canonicalizeDeep);
+      if (val && typeof val === "object") {
+        const out = {};
+        Object.keys(val).sort().forEach(k => {
+          out[k] = canonicalizeDeep(val[k]);
+        });
+        return out;
+      }
+      return val;
+    }
+
+    async function refreshDevArtifacts() {
+      const bundle = buildCurrentBundleObject();
+      const canonical = JSON.stringify(canonicalizeDeep(bundle));
+      document.getElementById("dev-preview-pre").textContent = JSON.stringify(bundle, null, 2);
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(canonical);
+        const hash = await window.crypto.subtle.digest("SHA-256", buf);
+        const hex = Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+        document.getElementById("dev-digest-val").textContent = "sha256:" + hex;
+      }
+    }
+
+    function loadYamlTemplate(kind) {
+      const templates = {
+        finance: JSON.stringify({
+          profile_id: "bigf.finance.ap.v3",
+          version: "3.0",
+          mode: "enforce",
+          impact_unit: "EUR",
+          schedule_policy: "weekend_freeze",
+          bounds: { max_single: 5000, max_window: 25000, weekend_cap: 0 }
+        }, null, 2),
+        defense: JSON.stringify({
+          profile_id: "bigf.defense.effector.v3",
+          version: "3.0",
+          mode: "enforce",
+          impact_unit: "effector_actions",
+          schedule_policy: "24_7",
+          bounds: { max_single: 0, max_window: 5, weekend_cap: 0 }
+        }, null, 2),
+        compute: JSON.stringify({
+          profile_id: "bigf.ai.compute.v3",
+          version: "3.0",
+          mode: "enforce",
+          impact_unit: "compute_tokens",
+          schedule_policy: "24_7",
+          bounds: { max_single: 250000, max_window: 2000000, weekend_cap: 250000 }
+        }, null, 2)
+      };
+      document.getElementById("dev-profile-text").value = templates[kind];
+    }
+
+    function validateAndLoadProfile() {
+      const statusEl = document.getElementById("dev-status-line");
+      try {
+        const obj = JSON.parse(document.getElementById("dev-profile-text").value);
+        const dom = DOMAINS.find(d => d.unit === obj.impact_unit);
+        if (!dom) throw new Error("ERR_UNKNOWN_IMPACT_UNIT: " + obj.impact_unit);
+        if (!obj.bounds || obj.bounds.max_window < obj.bounds.max_single || obj.bounds.max_single < 0) {
+          throw new Error("ERR_MALFORMED_QUOTA_OR_BOUND_INPUT: max_window must be >= max_single >= 0");
+        }
+        if (obj.impact_unit === "effector_actions" && obj.bounds.max_single !== 0) {
+          throw new Error("ERR_HUMAN_CONTROL_REQUIRED_ZERO_CAP: effector_actions requires max_single == 0");
+        }
+        document.getElementById("rule-domain").value = dom.id;
+        onDomainChange();
+        document.getElementById("rule-profile-id").value = obj.profile_id || dom.profileId;
+        document.getElementById("rule-version").value = obj.version || "3.0";
+        document.getElementById("rule-max-single").value = obj.bounds.max_single;
+        document.getElementById("rule-max-window").value = obj.bounds.max_window;
+        if (obj.schedule_policy) {
+          document.getElementById("rule-schedule").value = obj.schedule_policy;
+          onScheduleChange();
+        }
+        if (obj.mode) setMode(obj.mode);
+        statusEl.className = "status-line ok";
+        statusEl.textContent = "PASS: Validated and loaded into Easy Studio.";
+        switchTab("easy");
+      } catch (err) {
+        statusEl.className = "status-line err";
+        statusEl.textContent = "FAIL-CLOSED: " + err.message;
+      }
+    }
+
+    function copyById(id, label) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard && navigator.clipboard.writeText(text);
+      showToast("Copied " + label);
+    }
+
+    function copyArtifact(kind) {
+      const text = document.getElementById("dev-preview-pre").textContent;
+      navigator.clipboard && navigator.clipboard.writeText(text);
+      showToast("Copied canonical JSON bundle");
+    }
+
+    function downloadArtifact(kind) {
+      const bundle = buildCurrentBundleObject();
+      let filename = "policy.bundle.json";
+      let content = JSON.stringify(bundle, null, 2);
+      if (kind === "rego") {
+        filename = "bigf_v3_0_profile_test.rego";
+        content = `package bigf.v3_0.gate_test
+
+import rego.v1
+import data.bigf.v3_0.gate
+
+test_profile_smoke if {
+	not gate.allow with input as {}
+}
+`;
+      } else if (kind === "input") {
+        filename = "simulated_input.json";
+        content = JSON.stringify({ policy: bundle, request: { impact_unit: bundle.impact_unit, impact_value: Number(document.getElementById("sim-amount").value) } }, null, 2);
+      }
+      const blob = new Blob([content], { type: "application/octet-stream" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded " + filename);
+    }
+
+    initDomains();
+    loadYamlTemplate("finance");
+    renderRegistry();
+    evaluateLive();
   </script>
 </body>
 </html>
