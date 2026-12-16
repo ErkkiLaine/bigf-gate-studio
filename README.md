@@ -1,11 +1,13 @@
-# BIGF v2.4 Gate Compiler & Studio
+# BIGF v3.0 Gate Compiler & Studio
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24215776.svg)](https://doi.org/10.5281/zenodo.24215776)
-[![License: AGPL-3.0 / Commercial](https://img.shields.io/badge/License-AGPL--3.0%20%2F%20Commercial-blue.svg)](#intellectual-property--dual-licensing-notice)
+[![License](https://img.shields.io/badge/License-AGPL--3.0%20%2F%20Commercial-blue.svg)](LICENCE)
+[![Spec](https://img.shields.io/badge/BIGF%20Spec-v3.0.0-brightgreen.svg)](https://bigf-spec.org/)
 
-**Live Browser Studio:** [https://erkkilaine.github.io/bigf-gate-studio/](https://erkkilaine.github.io/bigf-gate-studio/)
+- **Live Browser Studio:** https://erkkilaine.github.io/bigf-gate-studio/
+- **Canonical Specification (v3.0.0):** https://bigf-spec.org/ ([`ErkkiLaine/bigf-framework`](https://github.com/ErkkiLaine/bigf-framework))
 
-A zero-dependency, air-gapped browser compiler and deterministic simulator for the **Business Impact Governance Framework (BIGF v2.4)**. It compiles canonical **BIA Anchor Specifications** into deterministic Open Policy Agent (OPA / Rego v1) runtime authorization gates (`Authority = f(B, S, T)`), pure-integer $10^{-4}$ fixed-point arithmetic (zero IEEE-754 floating-point parsing), RFC 8785 JCS SHA-256 cryptographic anchor digests, unit tests, and telemetry collectors.
+A zero-dependency, air-gapped browser compiler and deterministic simulator for the **Business Impact Governance Framework (BIGF v3.0)**. It compiles canonical **BIA Anchor Specifications** into deterministic Open Policy Agent (OPA / Rego v1) runtime authorization gates (`Authority = f(B, S, T)`), pure-integer $10^{-4}$ fixed-point arithmetic (zero IEEE-754 floating-point parsing), RFC 8785 JCS SHA-256 cryptographic anchor digests, unit tests, and telemetry collectors.
 
 > *"BIA leads; SLA lags. If governance requires a meeting, it is already too late."*
 
