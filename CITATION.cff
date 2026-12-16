@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "BIGF Gate Compiler & Studio"
+message: "If you use this browser-based compiler, deterministic gate playground, or reference the BIGF v3.0 architecture, please cite it using these metadata."
+type: software
+authors:
+  - family-names: "Laine"
+    given-names: "Erkki"
+    orcid: "https://orcid.org/0009-0006-7006-9833"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24215776"
+repository-code: "https://github.com/ErkkiLaine/bigf-gate-studio"
+url: "https://erkkilaine.github.io/bigf-gate-studio/"
+license: "AGPL-3.0-only"
+version: "3.0.0"
+date-released: "2026-12-16"
+keywords:
+  - "Business Impact Governance Framework"
+  - "BIGF"
+  - "Policy-as-Code"
+  - "OPA"
+  - "Rego"
+  - "Deterministic Governance"
